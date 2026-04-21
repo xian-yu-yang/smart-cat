@@ -79,20 +79,19 @@ WSGI_APPLICATION = "CrawlerOperationProject.wsgi.application"
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
 
 # 数据库配置
-# 说明：本机 MySQL 因认证问题暂不可用，改用 SQLite 作为临时方案
+# 说明：已从 SQLite 切换为 MySQL，使用 pymysql 作为驱动
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'django.db.backends.mysql',  # 使用 MySQL 后端
+        'NAME': 'crawler_operation',            # 数据库名
+        'USER': 'root',                         # MySQL 用户名
+        'PASSWORD': 'rootroot',                 # MySQL 密码
+        'HOST': 'localhost',                    # MySQL 服务器地址
+        'PORT': '3306',                         # MySQL 默认端口
+        'OPTIONS': {
+            'charset': 'utf8mb4',               # 使用 utf8mb4 字符集支持完整 Unicode
+        },
     }
-    # 'default': {
-    #     'ENGINE': 'django.db.backends.mysql',  # 使用 MySQL
-    #     'NAME': 'crawler_operation',  # 替换为你的数据库名
-    #     'USER': '',  # 替换用户名
-    #     'PASSWORD': '',  # 替换为密码
-    #     'HOST': 'localhost',  # MySQL 服务器地址
-    #     'PORT': '3306',  # MySQL 默认端口
-    # }
 }
 
 
