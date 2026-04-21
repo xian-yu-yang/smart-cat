@@ -1,6 +1,7 @@
 import json
 import math
 from urllib.parse import urlencode
+from typing import Union
 
 import scrapy
 import cpca
@@ -13,7 +14,7 @@ class BossSpider(scrapy.Spider):
     name = "bossSpider"
     allowed_domains = ["www.zhipin.com"]
 
-    def __init__(self, city: str|list = "", count=30, query='python', salary=None, *args, **kwargs):
+    def __init__(self, city: Union[str, list] = "", count=30, query='python', salary=None, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.city = city
         self.count = int(count)
@@ -154,7 +155,7 @@ class BossSpider(scrapy.Spider):
                 yield job_item
         else:
             self.logger.warning(
-                f"[BossSpider]API failed (message={data.get("message")}) on {response.url}, "
+                f"[BossSpider]API failed (message={data.get('message')}) on {response.url}, "
             )
             yield self._retry(response, retry_times, retry_delay)
 

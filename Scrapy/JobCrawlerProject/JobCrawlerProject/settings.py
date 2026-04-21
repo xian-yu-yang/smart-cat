@@ -46,8 +46,10 @@ DEFAULT_REQUEST_HEADERS = {
     "accept-language": "zh-CN,zh;q=0.9",
     "cache-control": "no-cache",
     "content-type": "application/x-www-form-urlencoded",
+    "origin": "https://www.zhipin.com",
     "pragma": "no-cache",
     "priority": "u=1, i",
+    "referer": "https://www.zhipin.com/web/geek/jobs?city=100010000&query=python",
     "sec-ch-ua": "\"Not:A-Brand\";v=\"99\", \"Google Chrome\";v=\"145\", \"Chromium\";v=\"145\"",
     "sec-ch-ua-mobile": "?0",
     "sec-ch-ua-platform": "\"Windows\"",
@@ -67,6 +69,7 @@ DEFAULT_REQUEST_HEADERS = {
 # Enable or disable downloader middlewares
 # See https://docs.scrapy.org/en/latest/topics/downloader-middleware.html
 # 启动下载中间件
+# 启用依赖 Chrome 的 JobcrawlerprojectSpiderMiddleware，通过远程调试端口 9222 获取 Cookie
 DOWNLOADER_MIDDLEWARES = {
     "JobCrawlerProject.middlewares.JobcrawlerprojectSpiderMiddleware": 543,
     "JobCrawlerProject.middlewares.LazyRequestMiddleware": 100, # 优先级调高
@@ -133,7 +136,8 @@ DEFAULT_CITY_CODES = {
 BROWSER_CONNECT = 9222
 # BROWSER_CONNECT = "C:\Program Files\Google\Chrome\Application\chrome.exe"
 # MySQL连接串，需适配更改
-MYSQL_DATABASE_URI = 'mysql+pymysql://root:abc123@localhost:3306/scrapy_job?charset=utf8mb4'
+# 由于本地 MySQL 暂不可用，临时改用 SQLite
+MYSQL_DATABASE_URI = 'sqlite:///scrapy_jobs.db'
 # celery中间件配置，需适配更改
 CELERY_BROKER_URL = 'redis://localhost:6379/0'  # Redis 服务器地址
 CELERY_RESULT_BACKEND = 'redis://localhost:6379/1' # 任务结果存储在 Redis

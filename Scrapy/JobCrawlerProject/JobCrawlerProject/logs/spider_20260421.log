@@ -1,0 +1,1339 @@
+2026-04-21 11:24:14 - scrapy.utils.log - INFO - log.py:179 - Scrapy 2.11.2 started (bot: JobCrawlerProject)
+2026-04-21 11:24:14 - scrapy.utils.log - INFO - log.py:188 - Versions: lxml 6.1.0.0, libxml2 2.9.13, cssselect 1.2.0, parsel 1.9.1, w3lib 2.2.1, Twisted 25.5.0, Python 3.8.10 (v3.8.10:3d8993a744, May  3 2021, 09:09:08) - [Clang 12.0.5 (clang-1205.0.22.9)], pyOpenSSL 26.0.0 (OpenSSL 3.5.6 7 Apr 2026), cryptography 46.0.7, Platform macOS-15.3.2-arm64-arm-64bit
+2026-04-21 11:24:14 - scrapy.addons - INFO - addons.py:47 - Enabled addons:
+[]
+2026-04-21 11:24:14 - py.warnings - WARNING - warnings.py:109 - /Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/scrapy/utils/request.py:254: ScrapyDeprecationWarning: '2.6' is a deprecated value for the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting.
+
+It is also the default value. In other words, it is normal to get this warning if you have not defined a value for the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting. This is so for backward compatibility reasons, but it will change in a future version of Scrapy.
+
+See the documentation of the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting for information on how to handle this deprecation.
+  return cls(crawler)
+
+2026-04-21 11:24:14 - scrapy.extensions.telnet - INFO - telnet.py:58 - Telnet Password: 59f5cf863f8addef
+2026-04-21 11:24:14 - scrapy.middleware - INFO - middleware.py:78 - Enabled extensions:
+['scrapy.extensions.corestats.CoreStats',
+ 'scrapy.extensions.telnet.TelnetConsole',
+ 'scrapy.extensions.memusage.MemoryUsage',
+ 'scrapy.extensions.logstats.LogStats']
+2026-04-21 11:24:14 - scrapy.crawler - INFO - crawler.py:138 - Overridden settings:
+{'BOT_NAME': 'JobCrawlerProject',
+ 'CONCURRENT_REQUESTS': 32,
+ 'DOWNLOAD_DELAY': 3,
+ 'FEED_EXPORT_ENCODING': 'utf-8',
+ 'LOG_ENABLED': False,
+ 'LOG_FILE': 'JobCrawlerProject/logs/spider_20260421.log',
+ 'LOG_FORMAT': '%(asctime)s - %(name)s - %(levelname)s - '
+               '%(filename)s:%(lineno)d - %(message)s',
+ 'LOG_LEVEL': 'INFO',
+ 'NEWSPIDER_MODULE': 'JobCrawlerProject.spiders',
+ 'SPIDER_MODULES': ['JobCrawlerProject.spiders'],
+ 'USER_AGENT': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
+               '(KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36'}
+2026-04-21 11:24:14 - twisted - CRITICAL - _legacy.py:147 - Unhandled error in Deferred:
+2026-04-21 11:24:14 - twisted - CRITICAL - _legacy.py:147 - 
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/twisted/internet/defer.py", line 1857, in _inlineCallbacks
+    result = context.run(gen.send, result)
+  File "/Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/scrapy/crawler.py", line 158, in crawl
+    self.engine = self._create_engine()
+  File "/Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/scrapy/crawler.py", line 172, in _create_engine
+    return ExecutionEngine(self, lambda _: self.stop())
+  File "/Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/scrapy/core/engine.py", line 100, in __init__
+    self.downloader: Downloader = downloader_cls(crawler)
+  File "/Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/scrapy/core/downloader/__init__.py", line 97, in __init__
+    DownloaderMiddlewareManager.from_crawler(crawler)
+  File "/Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/scrapy/middleware.py", line 90, in from_crawler
+    return cls.from_settings(crawler.settings, crawler)
+  File "/Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/scrapy/middleware.py", line 66, in from_settings
+    mwcls = load_object(clspath)
+  File "/Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/scrapy/utils/misc.py", line 79, in load_object
+    mod = import_module(module)
+  File "/Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/importlib/__init__.py", line 127, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1014, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 991, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 975, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 671, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 848, in exec_module
+  File "<frozen importlib._bootstrap>", line 219, in _call_with_frames_removed
+  File "/Users/yangchaoyi/mycode1/mycode2/2026/AI/smart-doc/JobCrawlerSystem/Scrapy/JobCrawlerProject/JobCrawlerProject/middlewares.py", line 15, in <module>
+    from .utils.activate_chrome import *
+  File "/Users/yangchaoyi/mycode1/mycode2/2026/AI/smart-doc/JobCrawlerSystem/Scrapy/JobCrawlerProject/JobCrawlerProject/utils/activate_chrome.py", line 1, in <module>
+    from DrissionPage import Chromium, ChromiumOptions
+ModuleNotFoundError: No module named 'DrissionPage'
+2026-04-21 11:25:49 - scrapy.utils.log - INFO - log.py:179 - Scrapy 2.11.2 started (bot: JobCrawlerProject)
+2026-04-21 11:25:49 - scrapy.utils.log - INFO - log.py:188 - Versions: lxml 6.1.0.0, libxml2 2.9.13, cssselect 1.2.0, parsel 1.9.1, w3lib 2.2.1, Twisted 25.5.0, Python 3.8.10 (v3.8.10:3d8993a744, May  3 2021, 09:09:08) - [Clang 12.0.5 (clang-1205.0.22.9)], pyOpenSSL 26.0.0 (OpenSSL 3.5.6 7 Apr 2026), cryptography 46.0.7, Platform macOS-15.3.2-arm64-arm-64bit
+2026-04-21 11:25:49 - scrapy.addons - INFO - addons.py:47 - Enabled addons:
+[]
+2026-04-21 11:25:49 - py.warnings - WARNING - warnings.py:109 - /Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/scrapy/utils/request.py:254: ScrapyDeprecationWarning: '2.6' is a deprecated value for the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting.
+
+It is also the default value. In other words, it is normal to get this warning if you have not defined a value for the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting. This is so for backward compatibility reasons, but it will change in a future version of Scrapy.
+
+See the documentation of the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting for information on how to handle this deprecation.
+  return cls(crawler)
+
+2026-04-21 11:25:49 - scrapy.extensions.telnet - INFO - telnet.py:58 - Telnet Password: 2c70156898634ceb
+2026-04-21 11:25:49 - scrapy.middleware - INFO - middleware.py:78 - Enabled extensions:
+['scrapy.extensions.corestats.CoreStats',
+ 'scrapy.extensions.telnet.TelnetConsole',
+ 'scrapy.extensions.memusage.MemoryUsage',
+ 'scrapy.extensions.logstats.LogStats']
+2026-04-21 11:25:49 - scrapy.crawler - INFO - crawler.py:138 - Overridden settings:
+{'BOT_NAME': 'JobCrawlerProject',
+ 'CONCURRENT_REQUESTS': 32,
+ 'DOWNLOAD_DELAY': 3,
+ 'FEED_EXPORT_ENCODING': 'utf-8',
+ 'LOG_ENABLED': False,
+ 'LOG_FILE': 'JobCrawlerProject/logs/spider_20260421.log',
+ 'LOG_FORMAT': '%(asctime)s - %(name)s - %(levelname)s - '
+               '%(filename)s:%(lineno)d - %(message)s',
+ 'LOG_LEVEL': 'INFO',
+ 'NEWSPIDER_MODULE': 'JobCrawlerProject.spiders',
+ 'SPIDER_MODULES': ['JobCrawlerProject.spiders'],
+ 'USER_AGENT': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
+               '(KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36'}
+2026-04-21 11:25:49 - twisted - CRITICAL - _legacy.py:147 - Unhandled error in Deferred:
+2026-04-21 11:25:49 - twisted - CRITICAL - _legacy.py:147 - 
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/twisted/internet/defer.py", line 1857, in _inlineCallbacks
+    result = context.run(gen.send, result)
+  File "/Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/scrapy/crawler.py", line 158, in crawl
+    self.engine = self._create_engine()
+  File "/Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/scrapy/crawler.py", line 172, in _create_engine
+    return ExecutionEngine(self, lambda _: self.stop())
+  File "/Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/scrapy/core/engine.py", line 100, in __init__
+    self.downloader: Downloader = downloader_cls(crawler)
+  File "/Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/scrapy/core/downloader/__init__.py", line 97, in __init__
+    DownloaderMiddlewareManager.from_crawler(crawler)
+  File "/Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/scrapy/middleware.py", line 90, in from_crawler
+    return cls.from_settings(crawler.settings, crawler)
+  File "/Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/scrapy/middleware.py", line 66, in from_settings
+    mwcls = load_object(clspath)
+  File "/Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/scrapy/utils/misc.py", line 79, in load_object
+    mod = import_module(module)
+  File "/Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/importlib/__init__.py", line 127, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1014, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 991, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 975, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 671, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 848, in exec_module
+  File "<frozen importlib._bootstrap>", line 219, in _call_with_frames_removed
+  File "/Users/yangchaoyi/mycode1/mycode2/2026/AI/smart-doc/JobCrawlerSystem/Scrapy/JobCrawlerProject/JobCrawlerProject/middlewares.py", line 15, in <module>
+    from .utils.activate_chrome import *
+  File "/Users/yangchaoyi/mycode1/mycode2/2026/AI/smart-doc/JobCrawlerSystem/Scrapy/JobCrawlerProject/JobCrawlerProject/utils/activate_chrome.py", line 1, in <module>
+    from DrissionPage import Chromium, ChromiumOptions
+ModuleNotFoundError: No module named 'DrissionPage'
+2026-04-21 11:27:05 - scrapy.utils.log - INFO - log.py:179 - Scrapy 2.11.2 started (bot: JobCrawlerProject)
+2026-04-21 11:27:05 - scrapy.utils.log - INFO - log.py:188 - Versions: lxml 6.1.0.0, libxml2 2.9.13, cssselect 1.2.0, parsel 1.9.1, w3lib 2.2.1, Twisted 25.5.0, Python 3.8.10 (v3.8.10:3d8993a744, May  3 2021, 09:09:08) - [Clang 12.0.5 (clang-1205.0.22.9)], pyOpenSSL 26.0.0 (OpenSSL 3.5.6 7 Apr 2026), cryptography 46.0.7, Platform macOS-15.3.2-arm64-arm-64bit
+2026-04-21 11:27:05 - scrapy.addons - INFO - addons.py:47 - Enabled addons:
+[]
+2026-04-21 11:27:05 - py.warnings - WARNING - warnings.py:109 - /Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/scrapy/utils/request.py:254: ScrapyDeprecationWarning: '2.6' is a deprecated value for the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting.
+
+It is also the default value. In other words, it is normal to get this warning if you have not defined a value for the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting. This is so for backward compatibility reasons, but it will change in a future version of Scrapy.
+
+See the documentation of the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting for information on how to handle this deprecation.
+  return cls(crawler)
+
+2026-04-21 11:27:05 - scrapy.extensions.telnet - INFO - telnet.py:58 - Telnet Password: 6ac3b43e1e324c3d
+2026-04-21 11:27:05 - scrapy.middleware - INFO - middleware.py:78 - Enabled extensions:
+['scrapy.extensions.corestats.CoreStats',
+ 'scrapy.extensions.telnet.TelnetConsole',
+ 'scrapy.extensions.memusage.MemoryUsage',
+ 'scrapy.extensions.logstats.LogStats']
+2026-04-21 11:27:05 - scrapy.crawler - INFO - crawler.py:138 - Overridden settings:
+{'BOT_NAME': 'JobCrawlerProject',
+ 'CONCURRENT_REQUESTS': 32,
+ 'DOWNLOAD_DELAY': 3,
+ 'FEED_EXPORT_ENCODING': 'utf-8',
+ 'LOG_ENABLED': False,
+ 'LOG_FILE': 'JobCrawlerProject/logs/spider_20260421.log',
+ 'LOG_FORMAT': '%(asctime)s - %(name)s - %(levelname)s - '
+               '%(filename)s:%(lineno)d - %(message)s',
+ 'LOG_LEVEL': 'INFO',
+ 'NEWSPIDER_MODULE': 'JobCrawlerProject.spiders',
+ 'SPIDER_MODULES': ['JobCrawlerProject.spiders'],
+ 'USER_AGENT': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
+               '(KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36'}
+2026-04-21 11:27:35 - twisted - CRITICAL - _legacy.py:147 - Unhandled error in Deferred:
+2026-04-21 11:27:35 - twisted - CRITICAL - _legacy.py:147 - 
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/twisted/internet/defer.py", line 1857, in _inlineCallbacks
+    result = context.run(gen.send, result)
+  File "/Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/scrapy/crawler.py", line 158, in crawl
+    self.engine = self._create_engine()
+  File "/Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/scrapy/crawler.py", line 172, in _create_engine
+    return ExecutionEngine(self, lambda _: self.stop())
+  File "/Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/scrapy/core/engine.py", line 100, in __init__
+    self.downloader: Downloader = downloader_cls(crawler)
+  File "/Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/scrapy/core/downloader/__init__.py", line 97, in __init__
+    DownloaderMiddlewareManager.from_crawler(crawler)
+  File "/Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/scrapy/middleware.py", line 90, in from_crawler
+    return cls.from_settings(crawler.settings, crawler)
+  File "/Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/scrapy/middleware.py", line 67, in from_settings
+    mw = create_instance(mwcls, settings, crawler)
+  File "/Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/scrapy/utils/misc.py", line 188, in create_instance
+    instance = objcls.from_crawler(crawler, *args, **kwargs)
+  File "/Users/yangchaoyi/mycode1/mycode2/2026/AI/smart-doc/JobCrawlerSystem/Scrapy/JobCrawlerProject/JobCrawlerProject/middlewares.py", line 30, in from_crawler
+    s = cls()
+  File "/Users/yangchaoyi/mycode1/mycode2/2026/AI/smart-doc/JobCrawlerSystem/Scrapy/JobCrawlerProject/JobCrawlerProject/middlewares.py", line 24, in __init__
+    self.browser = create_chrome()
+  File "/Users/yangchaoyi/mycode1/mycode2/2026/AI/smart-doc/JobCrawlerSystem/Scrapy/JobCrawlerProject/JobCrawlerProject/utils/activate_chrome.py", line 12, in create_chrome
+    browser = Chromium(BROWSER_CONNECT)  # chrome默认端口为9222
+  File "/Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/DrissionPage/_base/chromium.py", line 41, in __new__
+    is_headless, browser_id, is_exists, ws_only = run_browser(opt)
+  File "/Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/DrissionPage/_base/chromium.py", line 501, in run_browser
+    is_exists = connect_browser(chromium_options)
+  File "/Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/DrissionPage/_functions/browser.py", line 38, in connect_browser
+    raise BrowserConnectError(_S._lang.BROWSER_CONNECT_ERR1_, port, port, ADDRESS=address)
+DrissionPage.errors.BrowserConnectError: 
+浏览器连接失败，请检查9222端口是否浏览器，且已添加"--remote-debugging-port=9222"启动项。
+地址: 127.0.0.1:9222
+版本: 4.1.1.2
+2026-04-21 11:30:31 - scrapy.utils.log - INFO - log.py:179 - Scrapy 2.11.2 started (bot: JobCrawlerProject)
+2026-04-21 11:30:31 - scrapy.utils.log - INFO - log.py:188 - Versions: lxml 6.1.0.0, libxml2 2.9.13, cssselect 1.2.0, parsel 1.9.1, w3lib 2.2.1, Twisted 25.5.0, Python 3.8.10 (v3.8.10:3d8993a744, May  3 2021, 09:09:08) - [Clang 12.0.5 (clang-1205.0.22.9)], pyOpenSSL 26.0.0 (OpenSSL 3.5.6 7 Apr 2026), cryptography 46.0.7, Platform macOS-15.3.2-arm64-arm-64bit
+2026-04-21 11:30:31 - scrapy.addons - INFO - addons.py:47 - Enabled addons:
+[]
+2026-04-21 11:30:31 - py.warnings - WARNING - warnings.py:109 - /Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/scrapy/utils/request.py:254: ScrapyDeprecationWarning: '2.6' is a deprecated value for the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting.
+
+It is also the default value. In other words, it is normal to get this warning if you have not defined a value for the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting. This is so for backward compatibility reasons, but it will change in a future version of Scrapy.
+
+See the documentation of the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting for information on how to handle this deprecation.
+  return cls(crawler)
+
+2026-04-21 11:30:31 - scrapy.extensions.telnet - INFO - telnet.py:58 - Telnet Password: cedc6dbf4fbaa2d9
+2026-04-21 11:30:31 - scrapy.middleware - INFO - middleware.py:78 - Enabled extensions:
+['scrapy.extensions.corestats.CoreStats',
+ 'scrapy.extensions.telnet.TelnetConsole',
+ 'scrapy.extensions.memusage.MemoryUsage',
+ 'scrapy.extensions.logstats.LogStats']
+2026-04-21 11:30:31 - scrapy.crawler - INFO - crawler.py:138 - Overridden settings:
+{'BOT_NAME': 'JobCrawlerProject',
+ 'CONCURRENT_REQUESTS': 32,
+ 'DOWNLOAD_DELAY': 3,
+ 'FEED_EXPORT_ENCODING': 'utf-8',
+ 'LOG_ENABLED': False,
+ 'LOG_FILE': 'JobCrawlerProject/logs/spider_20260421.log',
+ 'LOG_FORMAT': '%(asctime)s - %(name)s - %(levelname)s - '
+               '%(filename)s:%(lineno)d - %(message)s',
+ 'LOG_LEVEL': 'INFO',
+ 'NEWSPIDER_MODULE': 'JobCrawlerProject.spiders',
+ 'SPIDER_MODULES': ['JobCrawlerProject.spiders'],
+ 'USER_AGENT': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
+               '(KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36'}
+2026-04-21 11:31:01 - twisted - CRITICAL - _legacy.py:147 - Unhandled error in Deferred:
+2026-04-21 11:31:01 - twisted - CRITICAL - _legacy.py:147 - 
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/twisted/internet/defer.py", line 1857, in _inlineCallbacks
+    result = context.run(gen.send, result)
+  File "/Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/scrapy/crawler.py", line 158, in crawl
+    self.engine = self._create_engine()
+  File "/Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/scrapy/crawler.py", line 172, in _create_engine
+    return ExecutionEngine(self, lambda _: self.stop())
+  File "/Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/scrapy/core/engine.py", line 100, in __init__
+    self.downloader: Downloader = downloader_cls(crawler)
+  File "/Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/scrapy/core/downloader/__init__.py", line 97, in __init__
+    DownloaderMiddlewareManager.from_crawler(crawler)
+  File "/Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/scrapy/middleware.py", line 90, in from_crawler
+    return cls.from_settings(crawler.settings, crawler)
+  File "/Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/scrapy/middleware.py", line 67, in from_settings
+    mw = create_instance(mwcls, settings, crawler)
+  File "/Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/scrapy/utils/misc.py", line 188, in create_instance
+    instance = objcls.from_crawler(crawler, *args, **kwargs)
+  File "/Users/yangchaoyi/mycode1/mycode2/2026/AI/smart-doc/JobCrawlerSystem/Scrapy/JobCrawlerProject/JobCrawlerProject/middlewares.py", line 30, in from_crawler
+    s = cls()
+  File "/Users/yangchaoyi/mycode1/mycode2/2026/AI/smart-doc/JobCrawlerSystem/Scrapy/JobCrawlerProject/JobCrawlerProject/middlewares.py", line 24, in __init__
+    self.browser = create_chrome()
+  File "/Users/yangchaoyi/mycode1/mycode2/2026/AI/smart-doc/JobCrawlerSystem/Scrapy/JobCrawlerProject/JobCrawlerProject/utils/activate_chrome.py", line 12, in create_chrome
+    browser = Chromium(BROWSER_CONNECT)  # chrome默认端口为9222
+  File "/Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/DrissionPage/_base/chromium.py", line 41, in __new__
+    is_headless, browser_id, is_exists, ws_only = run_browser(opt)
+  File "/Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/DrissionPage/_base/chromium.py", line 501, in run_browser
+    is_exists = connect_browser(chromium_options)
+  File "/Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/DrissionPage/_functions/browser.py", line 38, in connect_browser
+    raise BrowserConnectError(_S._lang.BROWSER_CONNECT_ERR1_, port, port, ADDRESS=address)
+DrissionPage.errors.BrowserConnectError: 
+浏览器连接失败，请检查9222端口是否浏览器，且已添加"--remote-debugging-port=9222"启动项。
+地址: 127.0.0.1:9222
+版本: 4.1.1.2
+2026-04-21 11:34:07 - scrapy.utils.log - INFO - log.py:179 - Scrapy 2.11.2 started (bot: JobCrawlerProject)
+2026-04-21 11:34:07 - scrapy.utils.log - INFO - log.py:188 - Versions: lxml 6.1.0.0, libxml2 2.9.13, cssselect 1.2.0, parsel 1.9.1, w3lib 2.2.1, Twisted 25.5.0, Python 3.8.10 (v3.8.10:3d8993a744, May  3 2021, 09:09:08) - [Clang 12.0.5 (clang-1205.0.22.9)], pyOpenSSL 26.0.0 (OpenSSL 3.5.6 7 Apr 2026), cryptography 46.0.7, Platform macOS-15.3.2-arm64-arm-64bit
+2026-04-21 11:34:07 - scrapy.addons - INFO - addons.py:47 - Enabled addons:
+[]
+2026-04-21 11:34:07 - py.warnings - WARNING - warnings.py:109 - /Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/scrapy/utils/request.py:254: ScrapyDeprecationWarning: '2.6' is a deprecated value for the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting.
+
+It is also the default value. In other words, it is normal to get this warning if you have not defined a value for the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting. This is so for backward compatibility reasons, but it will change in a future version of Scrapy.
+
+See the documentation of the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting for information on how to handle this deprecation.
+  return cls(crawler)
+
+2026-04-21 11:34:07 - scrapy.extensions.telnet - INFO - telnet.py:58 - Telnet Password: 6ea9be349703730e
+2026-04-21 11:34:07 - scrapy.middleware - INFO - middleware.py:78 - Enabled extensions:
+['scrapy.extensions.corestats.CoreStats',
+ 'scrapy.extensions.telnet.TelnetConsole',
+ 'scrapy.extensions.memusage.MemoryUsage',
+ 'scrapy.extensions.logstats.LogStats']
+2026-04-21 11:34:07 - scrapy.crawler - INFO - crawler.py:138 - Overridden settings:
+{'BOT_NAME': 'JobCrawlerProject',
+ 'CONCURRENT_REQUESTS': 32,
+ 'DOWNLOAD_DELAY': 3,
+ 'FEED_EXPORT_ENCODING': 'utf-8',
+ 'LOG_ENABLED': False,
+ 'LOG_FILE': 'JobCrawlerProject/logs/spider_20260421.log',
+ 'LOG_FORMAT': '%(asctime)s - %(name)s - %(levelname)s - '
+               '%(filename)s:%(lineno)d - %(message)s',
+ 'LOG_LEVEL': 'INFO',
+ 'NEWSPIDER_MODULE': 'JobCrawlerProject.spiders',
+ 'SPIDER_MODULES': ['JobCrawlerProject.spiders'],
+ 'USER_AGENT': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
+               '(KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36'}
+2026-04-21 11:34:07 - scrapy.middleware - INFO - middleware.py:78 - Enabled downloader middlewares:
+['scrapy.downloadermiddlewares.offsite.OffsiteMiddleware',
+ 'JobCrawlerProject.middlewares.LazyRequestMiddleware',
+ 'scrapy.downloadermiddlewares.httpauth.HttpAuthMiddleware',
+ 'scrapy.downloadermiddlewares.downloadtimeout.DownloadTimeoutMiddleware',
+ 'scrapy.downloadermiddlewares.defaultheaders.DefaultHeadersMiddleware',
+ 'scrapy.downloadermiddlewares.useragent.UserAgentMiddleware',
+ 'scrapy.downloadermiddlewares.retry.RetryMiddleware',
+ 'scrapy.downloadermiddlewares.redirect.MetaRefreshMiddleware',
+ 'scrapy.downloadermiddlewares.httpcompression.HttpCompressionMiddleware',
+ 'scrapy.downloadermiddlewares.redirect.RedirectMiddleware',
+ 'scrapy.downloadermiddlewares.cookies.CookiesMiddleware',
+ 'scrapy.downloadermiddlewares.httpproxy.HttpProxyMiddleware',
+ 'scrapy.downloadermiddlewares.stats.DownloaderStats']
+2026-04-21 11:34:07 - scrapy.middleware - INFO - middleware.py:78 - Enabled spider middlewares:
+['scrapy.spidermiddlewares.httperror.HttpErrorMiddleware',
+ 'scrapy.spidermiddlewares.referer.RefererMiddleware',
+ 'scrapy.spidermiddlewares.urllength.UrlLengthMiddleware',
+ 'scrapy.spidermiddlewares.depth.DepthMiddleware']
+2026-04-21 11:34:07 - scrapy.middleware - INFO - middleware.py:78 - Enabled item pipelines:
+['JobCrawlerProject.pipelines.JobcrawlerprojectPipeline']
+2026-04-21 11:34:07 - scrapy.core.engine - INFO - engine.py:370 - Spider opened
+2026-04-21 11:34:07 - bossSpider - INFO - pipelines.py:47 - [JobInfoDbPipeline]数据库连接已建立
+2026-04-21 11:34:07 - scrapy.extensions.logstats - INFO - logstats.py:54 - Crawled 0 pages (at 0 pages/min), scraped 0 items (at 0 items/min)
+2026-04-21 11:34:07 - scrapy.extensions.telnet - INFO - telnet.py:70 - Telnet console listening on 127.0.0.1:6023
+2026-04-21 11:34:09 - bossSpider - INFO - bossSpider.py:71 - [BossSpider]城市参数:{'北京': 101010100}
+2026-04-21 11:34:09 - bossSpider - INFO - bossSpider.py:89 - [BossSpider]请求参数:{'city': '101010100', 'query': 'Python', 'jobType': '1901', 'page': '1', 'pageSize': '5'}
+2026-04-21 11:34:09 - bossSpider - INFO - bossSpider.py:90 - [BossSpider]请求URL:https://www.zhipin.com/wapi/zpgeek/search/joblist.json
+2026-04-21 11:34:12 - bossSpider - WARNING - bossSpider.py:157 - [BossSpider]API failed (message=您的环境存在异常.) on https://www.zhipin.com/wapi/zpgeek/search/joblist.json, 
+2026-04-21 11:34:12 - bossSpider - INFO - bossSpider.py:205 - retry 1/3
+将在 5 秒后重试...
+2026-04-21 11:34:17 - bossSpider - WARNING - bossSpider.py:157 - [BossSpider]API failed (message=您的环境存在异常.) on https://www.zhipin.com/wapi/zpgeek/search/joblist.json, 
+2026-04-21 11:34:17 - bossSpider - INFO - bossSpider.py:205 - retry 2/3
+将在 10 秒后重试...
+2026-04-21 11:34:27 - bossSpider - WARNING - bossSpider.py:157 - [BossSpider]API failed (message=您的环境存在异常.) on https://www.zhipin.com/wapi/zpgeek/search/joblist.json, 
+2026-04-21 11:34:27 - bossSpider - ERROR - bossSpider.py:197 - 达到最大重试次数，放弃: https://www.zhipin.com/wapi/zpgeek/search/joblist.json
+2026-04-21 11:34:27 - scrapy.core.engine - INFO - engine.py:422 - Closing spider (finished)
+2026-04-21 11:34:27 - bossSpider - INFO - pipelines.py:81 - [JobInfoDbPipeline]数据库连接已关闭
+2026-04-21 11:34:27 - scrapy.statscollectors - INFO - statscollectors.py:58 - Dumping Scrapy stats:
+{'downloader/request_bytes': 2998,
+ 'downloader/request_count': 4,
+ 'downloader/request_method_count/GET': 1,
+ 'downloader/request_method_count/POST': 3,
+ 'downloader/response_bytes': 12841,
+ 'downloader/response_count': 4,
+ 'downloader/response_status_count/200': 4,
+ 'elapsed_time_seconds': 20.067684,
+ 'finish_reason': 'finished',
+ 'finish_time': datetime.datetime(2026, 4, 21, 3, 34, 27, 987793, tzinfo=datetime.timezone.utc),
+ 'httpcompression/response_bytes': 64692,
+ 'httpcompression/response_count': 4,
+ 'log_count/ERROR': 1,
+ 'log_count/INFO': 17,
+ 'log_count/WARNING': 4,
+ 'memusage/max': 110280704,
+ 'memusage/startup': 110280704,
+ 'request_depth_max': 3,
+ 'response_received_count': 4,
+ 'scheduler/dequeued': 4,
+ 'scheduler/dequeued/memory': 4,
+ 'scheduler/enqueued': 4,
+ 'scheduler/enqueued/memory': 4,
+ 'start_time': datetime.datetime(2026, 4, 21, 3, 34, 7, 920109, tzinfo=datetime.timezone.utc)}
+2026-04-21 11:34:27 - scrapy.core.engine - INFO - engine.py:463 - Spider closed (finished)
+2026-04-21 11:35:57 - scrapy.utils.log - INFO - log.py:179 - Scrapy 2.11.2 started (bot: JobCrawlerProject)
+2026-04-21 11:35:57 - scrapy.utils.log - INFO - log.py:188 - Versions: lxml 6.1.0.0, libxml2 2.9.13, cssselect 1.2.0, parsel 1.9.1, w3lib 2.2.1, Twisted 25.5.0, Python 3.8.10 (v3.8.10:3d8993a744, May  3 2021, 09:09:08) - [Clang 12.0.5 (clang-1205.0.22.9)], pyOpenSSL 26.0.0 (OpenSSL 3.5.6 7 Apr 2026), cryptography 46.0.7, Platform macOS-15.3.2-arm64-arm-64bit
+2026-04-21 11:35:57 - scrapy.addons - INFO - addons.py:47 - Enabled addons:
+[]
+2026-04-21 11:35:57 - py.warnings - WARNING - warnings.py:109 - /Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/scrapy/utils/request.py:254: ScrapyDeprecationWarning: '2.6' is a deprecated value for the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting.
+
+It is also the default value. In other words, it is normal to get this warning if you have not defined a value for the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting. This is so for backward compatibility reasons, but it will change in a future version of Scrapy.
+
+See the documentation of the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting for information on how to handle this deprecation.
+  return cls(crawler)
+
+2026-04-21 11:35:57 - scrapy.extensions.telnet - INFO - telnet.py:58 - Telnet Password: 3363ca93b4f46622
+2026-04-21 11:35:57 - scrapy.middleware - INFO - middleware.py:78 - Enabled extensions:
+['scrapy.extensions.corestats.CoreStats',
+ 'scrapy.extensions.telnet.TelnetConsole',
+ 'scrapy.extensions.memusage.MemoryUsage',
+ 'scrapy.extensions.logstats.LogStats']
+2026-04-21 11:35:57 - scrapy.crawler - INFO - crawler.py:138 - Overridden settings:
+{'BOT_NAME': 'JobCrawlerProject',
+ 'CONCURRENT_REQUESTS': 32,
+ 'DOWNLOAD_DELAY': 3,
+ 'FEED_EXPORT_ENCODING': 'utf-8',
+ 'LOG_FILE': 'JobCrawlerProject/logs/spider_20260421.log',
+ 'LOG_FORMAT': '%(asctime)s - %(name)s - %(levelname)s - '
+               '%(filename)s:%(lineno)d - %(message)s',
+ 'LOG_LEVEL': 'INFO',
+ 'NEWSPIDER_MODULE': 'JobCrawlerProject.spiders',
+ 'SPIDER_MODULES': ['JobCrawlerProject.spiders'],
+ 'USER_AGENT': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
+               '(KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36'}
+2026-04-21 11:35:58 - scrapy.middleware - INFO - middleware.py:78 - Enabled downloader middlewares:
+['scrapy.downloadermiddlewares.offsite.OffsiteMiddleware',
+ 'JobCrawlerProject.middlewares.LazyRequestMiddleware',
+ 'scrapy.downloadermiddlewares.httpauth.HttpAuthMiddleware',
+ 'scrapy.downloadermiddlewares.downloadtimeout.DownloadTimeoutMiddleware',
+ 'scrapy.downloadermiddlewares.defaultheaders.DefaultHeadersMiddleware',
+ 'scrapy.downloadermiddlewares.useragent.UserAgentMiddleware',
+ 'scrapy.downloadermiddlewares.retry.RetryMiddleware',
+ 'scrapy.downloadermiddlewares.redirect.MetaRefreshMiddleware',
+ 'scrapy.downloadermiddlewares.httpcompression.HttpCompressionMiddleware',
+ 'scrapy.downloadermiddlewares.redirect.RedirectMiddleware',
+ 'scrapy.downloadermiddlewares.cookies.CookiesMiddleware',
+ 'scrapy.downloadermiddlewares.httpproxy.HttpProxyMiddleware',
+ 'scrapy.downloadermiddlewares.stats.DownloaderStats']
+2026-04-21 11:35:58 - scrapy.middleware - INFO - middleware.py:78 - Enabled spider middlewares:
+['scrapy.spidermiddlewares.httperror.HttpErrorMiddleware',
+ 'scrapy.spidermiddlewares.referer.RefererMiddleware',
+ 'scrapy.spidermiddlewares.urllength.UrlLengthMiddleware',
+ 'scrapy.spidermiddlewares.depth.DepthMiddleware']
+2026-04-21 11:35:58 - scrapy.middleware - INFO - middleware.py:78 - Enabled item pipelines:
+['JobCrawlerProject.pipelines.JobcrawlerprojectPipeline']
+2026-04-21 11:35:58 - scrapy.core.engine - INFO - engine.py:370 - Spider opened
+2026-04-21 11:35:58 - bossSpider - INFO - pipelines.py:47 - [JobInfoDbPipeline]数据库连接已建立
+2026-04-21 11:35:58 - scrapy.extensions.logstats - INFO - logstats.py:54 - Crawled 0 pages (at 0 pages/min), scraped 0 items (at 0 items/min)
+2026-04-21 11:35:58 - scrapy.extensions.telnet - INFO - telnet.py:70 - Telnet console listening on 127.0.0.1:6023
+2026-04-21 11:36:00 - bossSpider - INFO - bossSpider.py:71 - [BossSpider]城市参数:{'北京': 101010100}
+2026-04-21 11:36:00 - bossSpider - INFO - bossSpider.py:89 - [BossSpider]请求参数:{'city': '101010100', 'query': 'Python', 'jobType': '1901', 'page': '1', 'pageSize': '5'}
+2026-04-21 11:36:00 - bossSpider - INFO - bossSpider.py:90 - [BossSpider]请求URL:https://www.zhipin.com/wapi/zpgeek/search/joblist.json
+2026-04-21 11:36:03 - bossSpider - WARNING - bossSpider.py:157 - [BossSpider]API failed (message=您的环境存在异常.) on https://www.zhipin.com/wapi/zpgeek/search/joblist.json, 
+2026-04-21 11:36:03 - bossSpider - INFO - bossSpider.py:205 - retry 1/3
+将在 5 秒后重试...
+2026-04-21 11:36:08 - bossSpider - WARNING - bossSpider.py:157 - [BossSpider]API failed (message=您的环境存在异常.) on https://www.zhipin.com/wapi/zpgeek/search/joblist.json, 
+2026-04-21 11:36:08 - bossSpider - INFO - bossSpider.py:205 - retry 2/3
+将在 10 秒后重试...
+2026-04-21 11:36:19 - bossSpider - WARNING - bossSpider.py:157 - [BossSpider]API failed (message=您的环境存在异常.) on https://www.zhipin.com/wapi/zpgeek/search/joblist.json, 
+2026-04-21 11:36:19 - bossSpider - ERROR - bossSpider.py:197 - 达到最大重试次数，放弃: https://www.zhipin.com/wapi/zpgeek/search/joblist.json
+2026-04-21 11:36:19 - scrapy.core.engine - INFO - engine.py:422 - Closing spider (finished)
+2026-04-21 11:36:19 - bossSpider - INFO - pipelines.py:81 - [JobInfoDbPipeline]数据库连接已关闭
+2026-04-21 11:36:19 - scrapy.statscollectors - INFO - statscollectors.py:58 - Dumping Scrapy stats:
+{'downloader/request_bytes': 2998,
+ 'downloader/request_count': 4,
+ 'downloader/request_method_count/GET': 1,
+ 'downloader/request_method_count/POST': 3,
+ 'downloader/response_bytes': 12842,
+ 'downloader/response_count': 4,
+ 'downloader/response_status_count/200': 4,
+ 'elapsed_time_seconds': 21.072309,
+ 'finish_reason': 'finished',
+ 'finish_time': datetime.datetime(2026, 4, 21, 3, 36, 19, 206904, tzinfo=datetime.timezone.utc),
+ 'httpcompression/response_bytes': 64692,
+ 'httpcompression/response_count': 4,
+ 'log_count/ERROR': 1,
+ 'log_count/INFO': 17,
+ 'log_count/WARNING': 4,
+ 'memusage/max': 110477312,
+ 'memusage/startup': 110477312,
+ 'request_depth_max': 3,
+ 'response_received_count': 4,
+ 'scheduler/dequeued': 4,
+ 'scheduler/dequeued/memory': 4,
+ 'scheduler/enqueued': 4,
+ 'scheduler/enqueued/memory': 4,
+ 'start_time': datetime.datetime(2026, 4, 21, 3, 35, 58, 134595, tzinfo=datetime.timezone.utc)}
+2026-04-21 11:36:19 - scrapy.core.engine - INFO - engine.py:463 - Spider closed (finished)
+2026-04-21 11:36:59 - scrapy.utils.log - INFO - log.py:179 - Scrapy 2.11.2 started (bot: JobCrawlerProject)
+2026-04-21 11:36:59 - scrapy.utils.log - INFO - log.py:188 - Versions: lxml 6.1.0.0, libxml2 2.9.13, cssselect 1.2.0, parsel 1.9.1, w3lib 2.2.1, Twisted 25.5.0, Python 3.8.10 (v3.8.10:3d8993a744, May  3 2021, 09:09:08) - [Clang 12.0.5 (clang-1205.0.22.9)], pyOpenSSL 26.0.0 (OpenSSL 3.5.6 7 Apr 2026), cryptography 46.0.7, Platform macOS-15.3.2-arm64-arm-64bit
+2026-04-21 11:36:59 - scrapy.addons - INFO - addons.py:47 - Enabled addons:
+[]
+2026-04-21 11:36:59 - py.warnings - WARNING - warnings.py:109 - /Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/scrapy/utils/request.py:254: ScrapyDeprecationWarning: '2.6' is a deprecated value for the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting.
+
+It is also the default value. In other words, it is normal to get this warning if you have not defined a value for the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting. This is so for backward compatibility reasons, but it will change in a future version of Scrapy.
+
+See the documentation of the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting for information on how to handle this deprecation.
+  return cls(crawler)
+
+2026-04-21 11:36:59 - scrapy.extensions.telnet - INFO - telnet.py:58 - Telnet Password: dab3e78fca290400
+2026-04-21 11:36:59 - scrapy.middleware - INFO - middleware.py:78 - Enabled extensions:
+['scrapy.extensions.corestats.CoreStats',
+ 'scrapy.extensions.telnet.TelnetConsole',
+ 'scrapy.extensions.memusage.MemoryUsage',
+ 'scrapy.extensions.logstats.LogStats']
+2026-04-21 11:36:59 - scrapy.crawler - INFO - crawler.py:138 - Overridden settings:
+{'BOT_NAME': 'JobCrawlerProject',
+ 'CONCURRENT_REQUESTS': 32,
+ 'DOWNLOAD_DELAY': 3,
+ 'FEED_EXPORT_ENCODING': 'utf-8',
+ 'LOG_FILE': 'JobCrawlerProject/logs/spider_20260421.log',
+ 'LOG_FORMAT': '%(asctime)s - %(name)s - %(levelname)s - '
+               '%(filename)s:%(lineno)d - %(message)s',
+ 'LOG_LEVEL': 'INFO',
+ 'NEWSPIDER_MODULE': 'JobCrawlerProject.spiders',
+ 'SPIDER_MODULES': ['JobCrawlerProject.spiders'],
+ 'USER_AGENT': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
+               '(KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36'}
+2026-04-21 11:36:59 - scrapy.middleware - INFO - middleware.py:78 - Enabled downloader middlewares:
+['scrapy.downloadermiddlewares.offsite.OffsiteMiddleware',
+ 'scrapy.downloadermiddlewares.httpauth.HttpAuthMiddleware',
+ 'scrapy.downloadermiddlewares.downloadtimeout.DownloadTimeoutMiddleware',
+ 'scrapy.downloadermiddlewares.defaultheaders.DefaultHeadersMiddleware',
+ 'scrapy.downloadermiddlewares.useragent.UserAgentMiddleware',
+ 'scrapy.downloadermiddlewares.retry.RetryMiddleware',
+ 'scrapy.downloadermiddlewares.redirect.MetaRefreshMiddleware',
+ 'scrapy.downloadermiddlewares.httpcompression.HttpCompressionMiddleware',
+ 'scrapy.downloadermiddlewares.redirect.RedirectMiddleware',
+ 'scrapy.downloadermiddlewares.cookies.CookiesMiddleware',
+ 'scrapy.downloadermiddlewares.httpproxy.HttpProxyMiddleware',
+ 'scrapy.downloadermiddlewares.stats.DownloaderStats']
+2026-04-21 11:36:59 - scrapy.middleware - INFO - middleware.py:78 - Enabled spider middlewares:
+['scrapy.spidermiddlewares.httperror.HttpErrorMiddleware',
+ 'scrapy.spidermiddlewares.referer.RefererMiddleware',
+ 'scrapy.spidermiddlewares.urllength.UrlLengthMiddleware',
+ 'scrapy.spidermiddlewares.depth.DepthMiddleware']
+2026-04-21 11:36:59 - scrapy.middleware - INFO - middleware.py:78 - Enabled item pipelines:
+['JobCrawlerProject.pipelines.JobcrawlerprojectPipeline']
+2026-04-21 11:36:59 - scrapy.core.engine - INFO - engine.py:370 - Spider opened
+2026-04-21 11:36:59 - bossSpider - INFO - pipelines.py:47 - [JobInfoDbPipeline]数据库连接已建立
+2026-04-21 11:36:59 - scrapy.extensions.logstats - INFO - logstats.py:54 - Crawled 0 pages (at 0 pages/min), scraped 0 items (at 0 items/min)
+2026-04-21 11:36:59 - scrapy.extensions.telnet - INFO - telnet.py:70 - Telnet console listening on 127.0.0.1:6023
+2026-04-21 11:37:00 - bossSpider - INFO - bossSpider.py:71 - [BossSpider]城市参数:{'北京': 101010100}
+2026-04-21 11:37:00 - bossSpider - INFO - bossSpider.py:89 - [BossSpider]请求参数:{'city': '101010100', 'query': 'Python', 'jobType': '1901', 'page': '1', 'pageSize': '5'}
+2026-04-21 11:37:00 - bossSpider - INFO - bossSpider.py:90 - [BossSpider]请求URL:https://www.zhipin.com/wapi/zpgeek/search/joblist.json
+2026-04-21 11:37:02 - bossSpider - WARNING - bossSpider.py:157 - [BossSpider]API failed (message=您的环境存在异常.) on https://www.zhipin.com/wapi/zpgeek/search/joblist.json, 
+2026-04-21 11:37:02 - bossSpider - INFO - bossSpider.py:205 - retry 1/3
+将在 5 秒后重试...
+2026-04-21 11:37:07 - bossSpider - WARNING - bossSpider.py:157 - [BossSpider]API failed (message=您的环境存在异常.) on https://www.zhipin.com/wapi/zpgeek/search/joblist.json, 
+2026-04-21 11:37:07 - bossSpider - INFO - bossSpider.py:205 - retry 2/3
+将在 10 秒后重试...
+2026-04-21 11:37:09 - bossSpider - WARNING - bossSpider.py:157 - [BossSpider]API failed (message=您的环境存在异常.) on https://www.zhipin.com/wapi/zpgeek/search/joblist.json, 
+2026-04-21 11:37:09 - bossSpider - ERROR - bossSpider.py:197 - 达到最大重试次数，放弃: https://www.zhipin.com/wapi/zpgeek/search/joblist.json
+2026-04-21 11:37:09 - scrapy.core.engine - INFO - engine.py:422 - Closing spider (finished)
+2026-04-21 11:37:09 - bossSpider - INFO - pipelines.py:81 - [JobInfoDbPipeline]数据库连接已关闭
+2026-04-21 11:37:09 - scrapy.statscollectors - INFO - statscollectors.py:58 - Dumping Scrapy stats:
+{'downloader/request_bytes': 2998,
+ 'downloader/request_count': 4,
+ 'downloader/request_method_count/GET': 1,
+ 'downloader/request_method_count/POST': 3,
+ 'downloader/response_bytes': 12842,
+ 'downloader/response_count': 4,
+ 'downloader/response_status_count/200': 4,
+ 'elapsed_time_seconds': 9.57027,
+ 'finish_reason': 'finished',
+ 'finish_time': datetime.datetime(2026, 4, 21, 3, 37, 9, 497136, tzinfo=datetime.timezone.utc),
+ 'httpcompression/response_bytes': 64692,
+ 'httpcompression/response_count': 4,
+ 'log_count/ERROR': 1,
+ 'log_count/INFO': 17,
+ 'log_count/WARNING': 4,
+ 'memusage/max': 88014848,
+ 'memusage/startup': 88014848,
+ 'request_depth_max': 3,
+ 'response_received_count': 4,
+ 'scheduler/dequeued': 4,
+ 'scheduler/dequeued/memory': 4,
+ 'scheduler/enqueued': 4,
+ 'scheduler/enqueued/memory': 4,
+ 'start_time': datetime.datetime(2026, 4, 21, 3, 36, 59, 926866, tzinfo=datetime.timezone.utc)}
+2026-04-21 11:37:09 - scrapy.core.engine - INFO - engine.py:463 - Spider closed (finished)
+2026-04-21 11:37:58 - scrapy.utils.log - INFO - log.py:179 - Scrapy 2.11.2 started (bot: JobCrawlerProject)
+2026-04-21 11:37:58 - scrapy.utils.log - INFO - log.py:188 - Versions: lxml 6.1.0.0, libxml2 2.9.13, cssselect 1.2.0, parsel 1.9.1, w3lib 2.2.1, Twisted 25.5.0, Python 3.8.10 (v3.8.10:3d8993a744, May  3 2021, 09:09:08) - [Clang 12.0.5 (clang-1205.0.22.9)], pyOpenSSL 26.0.0 (OpenSSL 3.5.6 7 Apr 2026), cryptography 46.0.7, Platform macOS-15.3.2-arm64-arm-64bit
+2026-04-21 11:37:58 - scrapy.addons - INFO - addons.py:47 - Enabled addons:
+[]
+2026-04-21 11:37:58 - py.warnings - WARNING - warnings.py:109 - /Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/scrapy/utils/request.py:254: ScrapyDeprecationWarning: '2.6' is a deprecated value for the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting.
+
+It is also the default value. In other words, it is normal to get this warning if you have not defined a value for the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting. This is so for backward compatibility reasons, but it will change in a future version of Scrapy.
+
+See the documentation of the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting for information on how to handle this deprecation.
+  return cls(crawler)
+
+2026-04-21 11:37:58 - scrapy.extensions.telnet - INFO - telnet.py:58 - Telnet Password: e91bdfa9708d811e
+2026-04-21 11:37:58 - scrapy.middleware - INFO - middleware.py:78 - Enabled extensions:
+['scrapy.extensions.corestats.CoreStats',
+ 'scrapy.extensions.telnet.TelnetConsole',
+ 'scrapy.extensions.memusage.MemoryUsage',
+ 'scrapy.extensions.logstats.LogStats']
+2026-04-21 11:37:58 - scrapy.crawler - INFO - crawler.py:138 - Overridden settings:
+{'BOT_NAME': 'JobCrawlerProject',
+ 'CONCURRENT_REQUESTS': 32,
+ 'DOWNLOAD_DELAY': 3,
+ 'FEED_EXPORT_ENCODING': 'utf-8',
+ 'LOG_FILE': 'JobCrawlerProject/logs/spider_20260421.log',
+ 'LOG_FORMAT': '%(asctime)s - %(name)s - %(levelname)s - '
+               '%(filename)s:%(lineno)d - %(message)s',
+ 'LOG_LEVEL': 'INFO',
+ 'NEWSPIDER_MODULE': 'JobCrawlerProject.spiders',
+ 'SPIDER_MODULES': ['JobCrawlerProject.spiders'],
+ 'USER_AGENT': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
+               '(KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36'}
+2026-04-21 11:37:58 - scrapy.middleware - INFO - middleware.py:78 - Enabled downloader middlewares:
+['scrapy.downloadermiddlewares.offsite.OffsiteMiddleware',
+ 'scrapy.downloadermiddlewares.httpauth.HttpAuthMiddleware',
+ 'scrapy.downloadermiddlewares.downloadtimeout.DownloadTimeoutMiddleware',
+ 'scrapy.downloadermiddlewares.defaultheaders.DefaultHeadersMiddleware',
+ 'scrapy.downloadermiddlewares.useragent.UserAgentMiddleware',
+ 'scrapy.downloadermiddlewares.retry.RetryMiddleware',
+ 'scrapy.downloadermiddlewares.redirect.MetaRefreshMiddleware',
+ 'scrapy.downloadermiddlewares.httpcompression.HttpCompressionMiddleware',
+ 'scrapy.downloadermiddlewares.redirect.RedirectMiddleware',
+ 'scrapy.downloadermiddlewares.cookies.CookiesMiddleware',
+ 'scrapy.downloadermiddlewares.httpproxy.HttpProxyMiddleware',
+ 'scrapy.downloadermiddlewares.stats.DownloaderStats']
+2026-04-21 11:37:58 - scrapy.middleware - INFO - middleware.py:78 - Enabled spider middlewares:
+['scrapy.spidermiddlewares.httperror.HttpErrorMiddleware',
+ 'scrapy.spidermiddlewares.referer.RefererMiddleware',
+ 'scrapy.spidermiddlewares.urllength.UrlLengthMiddleware',
+ 'scrapy.spidermiddlewares.depth.DepthMiddleware']
+2026-04-21 11:37:58 - scrapy.middleware - INFO - middleware.py:78 - Enabled item pipelines:
+['JobCrawlerProject.pipelines.JobcrawlerprojectPipeline']
+2026-04-21 11:37:58 - scrapy.core.engine - INFO - engine.py:370 - Spider opened
+2026-04-21 11:37:58 - bossSpider - INFO - pipelines.py:47 - [JobInfoDbPipeline]数据库连接已建立
+2026-04-21 11:37:58 - scrapy.extensions.logstats - INFO - logstats.py:54 - Crawled 0 pages (at 0 pages/min), scraped 0 items (at 0 items/min)
+2026-04-21 11:37:58 - scrapy.extensions.telnet - INFO - telnet.py:70 - Telnet console listening on 127.0.0.1:6023
+2026-04-21 11:37:59 - bossSpider - INFO - bossSpider.py:71 - [BossSpider]城市参数:{'北京': 101010100}
+2026-04-21 11:37:59 - bossSpider - INFO - bossSpider.py:89 - [BossSpider]请求参数:{'city': '101010100', 'query': 'Python', 'jobType': '1901', 'page': '1', 'pageSize': '5'}
+2026-04-21 11:37:59 - bossSpider - INFO - bossSpider.py:90 - [BossSpider]请求URL:https://www.zhipin.com/wapi/zpgeek/search/joblist.json
+2026-04-21 11:38:03 - bossSpider - WARNING - bossSpider.py:157 - [BossSpider]API failed (message=您的环境存在异常.) on https://www.zhipin.com/wapi/zpgeek/search/joblist.json, 
+2026-04-21 11:38:03 - bossSpider - INFO - bossSpider.py:205 - retry 1/3
+将在 5 秒后重试...
+2026-04-21 11:38:05 - bossSpider - WARNING - bossSpider.py:157 - [BossSpider]API failed (message=您的环境存在异常.) on https://www.zhipin.com/wapi/zpgeek/search/joblist.json, 
+2026-04-21 11:38:05 - bossSpider - INFO - bossSpider.py:205 - retry 2/3
+将在 10 秒后重试...
+2026-04-21 11:38:09 - bossSpider - WARNING - bossSpider.py:157 - [BossSpider]API failed (message=您的环境存在异常.) on https://www.zhipin.com/wapi/zpgeek/search/joblist.json, 
+2026-04-21 11:38:09 - bossSpider - ERROR - bossSpider.py:197 - 达到最大重试次数，放弃: https://www.zhipin.com/wapi/zpgeek/search/joblist.json
+2026-04-21 11:38:09 - scrapy.core.engine - INFO - engine.py:422 - Closing spider (finished)
+2026-04-21 11:38:09 - bossSpider - INFO - pipelines.py:81 - [JobInfoDbPipeline]数据库连接已关闭
+2026-04-21 11:38:09 - scrapy.statscollectors - INFO - statscollectors.py:58 - Dumping Scrapy stats:
+{'downloader/request_bytes': 2998,
+ 'downloader/request_count': 4,
+ 'downloader/request_method_count/GET': 1,
+ 'downloader/request_method_count/POST': 3,
+ 'downloader/response_bytes': 12841,
+ 'downloader/response_count': 4,
+ 'downloader/response_status_count/200': 4,
+ 'elapsed_time_seconds': 10.72182,
+ 'finish_reason': 'finished',
+ 'finish_time': datetime.datetime(2026, 4, 21, 3, 38, 9, 554814, tzinfo=datetime.timezone.utc),
+ 'httpcompression/response_bytes': 64692,
+ 'httpcompression/response_count': 4,
+ 'log_count/ERROR': 1,
+ 'log_count/INFO': 17,
+ 'log_count/WARNING': 4,
+ 'memusage/max': 87834624,
+ 'memusage/startup': 87834624,
+ 'request_depth_max': 3,
+ 'response_received_count': 4,
+ 'scheduler/dequeued': 4,
+ 'scheduler/dequeued/memory': 4,
+ 'scheduler/enqueued': 4,
+ 'scheduler/enqueued/memory': 4,
+ 'start_time': datetime.datetime(2026, 4, 21, 3, 37, 58, 832994, tzinfo=datetime.timezone.utc)}
+2026-04-21 11:38:09 - scrapy.core.engine - INFO - engine.py:463 - Spider closed (finished)
+2026-04-21 11:38:59 - scrapy.utils.log - INFO - log.py:179 - Scrapy 2.11.2 started (bot: JobCrawlerProject)
+2026-04-21 11:38:59 - scrapy.utils.log - INFO - log.py:188 - Versions: lxml 6.1.0.0, libxml2 2.9.13, cssselect 1.2.0, parsel 1.9.1, w3lib 2.2.1, Twisted 25.5.0, Python 3.8.10 (v3.8.10:3d8993a744, May  3 2021, 09:09:08) - [Clang 12.0.5 (clang-1205.0.22.9)], pyOpenSSL 26.0.0 (OpenSSL 3.5.6 7 Apr 2026), cryptography 46.0.7, Platform macOS-15.3.2-arm64-arm-64bit
+2026-04-21 11:38:59 - scrapy.addons - INFO - addons.py:47 - Enabled addons:
+[]
+2026-04-21 11:38:59 - py.warnings - WARNING - warnings.py:109 - /Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/scrapy/utils/request.py:254: ScrapyDeprecationWarning: '2.6' is a deprecated value for the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting.
+
+It is also the default value. In other words, it is normal to get this warning if you have not defined a value for the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting. This is so for backward compatibility reasons, but it will change in a future version of Scrapy.
+
+See the documentation of the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting for information on how to handle this deprecation.
+  return cls(crawler)
+
+2026-04-21 11:38:59 - scrapy.extensions.telnet - INFO - telnet.py:58 - Telnet Password: 20f907d55c6af4b9
+2026-04-21 11:38:59 - scrapy.middleware - INFO - middleware.py:78 - Enabled extensions:
+['scrapy.extensions.corestats.CoreStats',
+ 'scrapy.extensions.telnet.TelnetConsole',
+ 'scrapy.extensions.memusage.MemoryUsage',
+ 'scrapy.extensions.logstats.LogStats']
+2026-04-21 11:38:59 - scrapy.crawler - INFO - crawler.py:138 - Overridden settings:
+{'BOT_NAME': 'JobCrawlerProject',
+ 'CONCURRENT_REQUESTS': 32,
+ 'DOWNLOAD_DELAY': 3,
+ 'FEED_EXPORT_ENCODING': 'utf-8',
+ 'LOG_FILE': 'JobCrawlerProject/logs/spider_20260421.log',
+ 'LOG_FORMAT': '%(asctime)s - %(name)s - %(levelname)s - '
+               '%(filename)s:%(lineno)d - %(message)s',
+ 'LOG_LEVEL': 'INFO',
+ 'NEWSPIDER_MODULE': 'JobCrawlerProject.spiders',
+ 'SPIDER_MODULES': ['JobCrawlerProject.spiders'],
+ 'USER_AGENT': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
+               '(KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36'}
+2026-04-21 11:38:59 - scrapy.middleware - INFO - middleware.py:78 - Enabled downloader middlewares:
+['scrapy.downloadermiddlewares.offsite.OffsiteMiddleware',
+ 'scrapy.downloadermiddlewares.httpauth.HttpAuthMiddleware',
+ 'scrapy.downloadermiddlewares.downloadtimeout.DownloadTimeoutMiddleware',
+ 'scrapy.downloadermiddlewares.defaultheaders.DefaultHeadersMiddleware',
+ 'scrapy.downloadermiddlewares.useragent.UserAgentMiddleware',
+ 'scrapy.downloadermiddlewares.retry.RetryMiddleware',
+ 'scrapy.downloadermiddlewares.redirect.MetaRefreshMiddleware',
+ 'scrapy.downloadermiddlewares.httpcompression.HttpCompressionMiddleware',
+ 'scrapy.downloadermiddlewares.redirect.RedirectMiddleware',
+ 'scrapy.downloadermiddlewares.cookies.CookiesMiddleware',
+ 'scrapy.downloadermiddlewares.httpproxy.HttpProxyMiddleware',
+ 'scrapy.downloadermiddlewares.stats.DownloaderStats']
+2026-04-21 11:38:59 - scrapy.middleware - INFO - middleware.py:78 - Enabled spider middlewares:
+['scrapy.spidermiddlewares.httperror.HttpErrorMiddleware',
+ 'scrapy.spidermiddlewares.referer.RefererMiddleware',
+ 'scrapy.spidermiddlewares.urllength.UrlLengthMiddleware',
+ 'scrapy.spidermiddlewares.depth.DepthMiddleware']
+2026-04-21 11:38:59 - scrapy.middleware - INFO - middleware.py:78 - Enabled item pipelines:
+['JobCrawlerProject.pipelines.JobcrawlerprojectPipeline']
+2026-04-21 11:38:59 - scrapy.core.engine - INFO - engine.py:370 - Spider opened
+2026-04-21 11:38:59 - bossSpider - INFO - pipelines.py:47 - [JobInfoDbPipeline]数据库连接已建立
+2026-04-21 11:38:59 - scrapy.extensions.logstats - INFO - logstats.py:54 - Crawled 0 pages (at 0 pages/min), scraped 0 items (at 0 items/min)
+2026-04-21 11:38:59 - scrapy.extensions.telnet - INFO - telnet.py:70 - Telnet console listening on 127.0.0.1:6023
+2026-04-21 11:39:00 - bossSpider - INFO - bossSpider.py:71 - [BossSpider]城市参数:{'北京': 101010100}
+2026-04-21 11:39:00 - bossSpider - INFO - bossSpider.py:89 - [BossSpider]请求参数:{'city': '101010100', 'query': 'Python', 'jobType': '1901', 'page': '1', 'pageSize': '5'}
+2026-04-21 11:39:00 - bossSpider - INFO - bossSpider.py:90 - [BossSpider]请求URL:https://www.zhipin.com/wapi/zpgeek/search/joblist.json
+2026-04-21 11:39:03 - bossSpider - WARNING - bossSpider.py:157 - [BossSpider]API failed (message=您的环境存在异常.) on https://www.zhipin.com/wapi/zpgeek/search/joblist.json, 
+2026-04-21 11:39:03 - bossSpider - INFO - bossSpider.py:205 - retry 1/3
+将在 5 秒后重试...
+2026-04-21 11:39:07 - bossSpider - WARNING - bossSpider.py:157 - [BossSpider]API failed (message=您的环境存在异常.) on https://www.zhipin.com/wapi/zpgeek/search/joblist.json, 
+2026-04-21 11:39:07 - bossSpider - INFO - bossSpider.py:205 - retry 2/3
+将在 10 秒后重试...
+2026-04-21 11:39:10 - bossSpider - WARNING - bossSpider.py:157 - [BossSpider]API failed (message=您的环境存在异常.) on https://www.zhipin.com/wapi/zpgeek/search/joblist.json, 
+2026-04-21 11:39:10 - bossSpider - ERROR - bossSpider.py:197 - 达到最大重试次数，放弃: https://www.zhipin.com/wapi/zpgeek/search/joblist.json
+2026-04-21 11:39:10 - scrapy.core.engine - INFO - engine.py:422 - Closing spider (finished)
+2026-04-21 11:39:10 - bossSpider - INFO - pipelines.py:81 - [JobInfoDbPipeline]数据库连接已关闭
+2026-04-21 11:39:10 - scrapy.statscollectors - INFO - statscollectors.py:58 - Dumping Scrapy stats:
+{'downloader/request_bytes': 2998,
+ 'downloader/request_count': 4,
+ 'downloader/request_method_count/GET': 1,
+ 'downloader/request_method_count/POST': 3,
+ 'downloader/response_bytes': 12839,
+ 'downloader/response_count': 4,
+ 'downloader/response_status_count/200': 4,
+ 'elapsed_time_seconds': 11.209632,
+ 'finish_reason': 'finished',
+ 'finish_time': datetime.datetime(2026, 4, 21, 3, 39, 10, 586242, tzinfo=datetime.timezone.utc),
+ 'httpcompression/response_bytes': 64692,
+ 'httpcompression/response_count': 4,
+ 'log_count/ERROR': 1,
+ 'log_count/INFO': 17,
+ 'log_count/WARNING': 4,
+ 'memusage/max': 88670208,
+ 'memusage/startup': 88670208,
+ 'request_depth_max': 3,
+ 'response_received_count': 4,
+ 'scheduler/dequeued': 4,
+ 'scheduler/dequeued/memory': 4,
+ 'scheduler/enqueued': 4,
+ 'scheduler/enqueued/memory': 4,
+ 'start_time': datetime.datetime(2026, 4, 21, 3, 38, 59, 376610, tzinfo=datetime.timezone.utc)}
+2026-04-21 11:39:10 - scrapy.core.engine - INFO - engine.py:463 - Spider closed (finished)
+2026-04-21 11:41:11 - scrapy.utils.log - INFO - log.py:179 - Scrapy 2.11.2 started (bot: JobCrawlerProject)
+2026-04-21 11:41:11 - scrapy.utils.log - INFO - log.py:188 - Versions: lxml 6.1.0.0, libxml2 2.9.13, cssselect 1.2.0, parsel 1.9.1, w3lib 2.2.1, Twisted 25.5.0, Python 3.8.10 (v3.8.10:3d8993a744, May  3 2021, 09:09:08) - [Clang 12.0.5 (clang-1205.0.22.9)], pyOpenSSL 26.0.0 (OpenSSL 3.5.6 7 Apr 2026), cryptography 46.0.7, Platform macOS-15.3.2-arm64-arm-64bit
+2026-04-21 11:41:11 - scrapy.addons - INFO - addons.py:47 - Enabled addons:
+[]
+2026-04-21 11:41:11 - py.warnings - WARNING - warnings.py:109 - /Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/scrapy/utils/request.py:254: ScrapyDeprecationWarning: '2.6' is a deprecated value for the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting.
+
+It is also the default value. In other words, it is normal to get this warning if you have not defined a value for the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting. This is so for backward compatibility reasons, but it will change in a future version of Scrapy.
+
+See the documentation of the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting for information on how to handle this deprecation.
+  return cls(crawler)
+
+2026-04-21 11:41:11 - scrapy.extensions.telnet - INFO - telnet.py:58 - Telnet Password: 7e22feda80d737d9
+2026-04-21 11:41:11 - scrapy.middleware - INFO - middleware.py:78 - Enabled extensions:
+['scrapy.extensions.corestats.CoreStats',
+ 'scrapy.extensions.telnet.TelnetConsole',
+ 'scrapy.extensions.memusage.MemoryUsage',
+ 'scrapy.extensions.logstats.LogStats']
+2026-04-21 11:41:11 - scrapy.crawler - INFO - crawler.py:138 - Overridden settings:
+{'BOT_NAME': 'JobCrawlerProject',
+ 'CONCURRENT_REQUESTS': 32,
+ 'DOWNLOAD_DELAY': 3,
+ 'FEED_EXPORT_ENCODING': 'utf-8',
+ 'LOG_FILE': 'JobCrawlerProject/logs/spider_20260421.log',
+ 'LOG_FORMAT': '%(asctime)s - %(name)s - %(levelname)s - '
+               '%(filename)s:%(lineno)d - %(message)s',
+ 'LOG_LEVEL': 'INFO',
+ 'NEWSPIDER_MODULE': 'JobCrawlerProject.spiders',
+ 'SPIDER_MODULES': ['JobCrawlerProject.spiders'],
+ 'USER_AGENT': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
+               '(KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36'}
+2026-04-21 11:41:11 - scrapy.middleware - INFO - middleware.py:78 - Enabled downloader middlewares:
+['scrapy.downloadermiddlewares.offsite.OffsiteMiddleware',
+ 'scrapy.downloadermiddlewares.httpauth.HttpAuthMiddleware',
+ 'scrapy.downloadermiddlewares.downloadtimeout.DownloadTimeoutMiddleware',
+ 'scrapy.downloadermiddlewares.defaultheaders.DefaultHeadersMiddleware',
+ 'scrapy.downloadermiddlewares.useragent.UserAgentMiddleware',
+ 'scrapy.downloadermiddlewares.retry.RetryMiddleware',
+ 'scrapy.downloadermiddlewares.redirect.MetaRefreshMiddleware',
+ 'scrapy.downloadermiddlewares.httpcompression.HttpCompressionMiddleware',
+ 'scrapy.downloadermiddlewares.redirect.RedirectMiddleware',
+ 'scrapy.downloadermiddlewares.cookies.CookiesMiddleware',
+ 'scrapy.downloadermiddlewares.httpproxy.HttpProxyMiddleware',
+ 'scrapy.downloadermiddlewares.stats.DownloaderStats']
+2026-04-21 11:41:11 - scrapy.middleware - INFO - middleware.py:78 - Enabled spider middlewares:
+['scrapy.spidermiddlewares.httperror.HttpErrorMiddleware',
+ 'scrapy.spidermiddlewares.referer.RefererMiddleware',
+ 'scrapy.spidermiddlewares.urllength.UrlLengthMiddleware',
+ 'scrapy.spidermiddlewares.depth.DepthMiddleware']
+2026-04-21 11:41:11 - scrapy.middleware - INFO - middleware.py:78 - Enabled item pipelines:
+['JobCrawlerProject.pipelines.JobcrawlerprojectPipeline']
+2026-04-21 11:41:11 - scrapy.core.engine - INFO - engine.py:370 - Spider opened
+2026-04-21 11:41:11 - bossSpider - INFO - pipelines.py:47 - [JobInfoDbPipeline]数据库连接已建立
+2026-04-21 11:41:11 - scrapy.extensions.logstats - INFO - logstats.py:54 - Crawled 0 pages (at 0 pages/min), scraped 0 items (at 0 items/min)
+2026-04-21 11:41:11 - scrapy.extensions.telnet - INFO - telnet.py:70 - Telnet console listening on 127.0.0.1:6023
+2026-04-21 11:41:12 - bossSpider - INFO - bossSpider.py:71 - [BossSpider]城市参数:{'北京': 101010100}
+2026-04-21 11:41:12 - bossSpider - INFO - bossSpider.py:89 - [BossSpider]请求参数:{'city': '101010100', 'query': 'Python', 'jobType': '1901', 'page': '1', 'pageSize': '5'}
+2026-04-21 11:41:12 - bossSpider - INFO - bossSpider.py:90 - [BossSpider]请求URL:https://www.zhipin.com/wapi/zpgeek/search/joblist.json
+2026-04-21 11:41:16 - bossSpider - WARNING - bossSpider.py:157 - [BossSpider]API failed (message=您的环境存在异常.) on https://www.zhipin.com/wapi/zpgeek/search/joblist.json, 
+2026-04-21 11:41:16 - bossSpider - INFO - bossSpider.py:205 - retry 1/3
+将在 5 秒后重试...
+2026-04-21 11:41:19 - bossSpider - WARNING - bossSpider.py:157 - [BossSpider]API failed (message=您的环境存在异常.) on https://www.zhipin.com/wapi/zpgeek/search/joblist.json, 
+2026-04-21 11:41:19 - bossSpider - INFO - bossSpider.py:205 - retry 2/3
+将在 10 秒后重试...
+2026-04-21 11:41:21 - bossSpider - WARNING - bossSpider.py:157 - [BossSpider]API failed (message=您的环境存在异常.) on https://www.zhipin.com/wapi/zpgeek/search/joblist.json, 
+2026-04-21 11:41:21 - bossSpider - ERROR - bossSpider.py:197 - 达到最大重试次数，放弃: https://www.zhipin.com/wapi/zpgeek/search/joblist.json
+2026-04-21 11:41:21 - scrapy.core.engine - INFO - engine.py:422 - Closing spider (finished)
+2026-04-21 11:41:21 - bossSpider - INFO - pipelines.py:81 - [JobInfoDbPipeline]数据库连接已关闭
+2026-04-21 11:41:21 - scrapy.statscollectors - INFO - statscollectors.py:58 - Dumping Scrapy stats:
+{'downloader/request_bytes': 2998,
+ 'downloader/request_count': 4,
+ 'downloader/request_method_count/GET': 1,
+ 'downloader/request_method_count/POST': 3,
+ 'downloader/response_bytes': 12841,
+ 'downloader/response_count': 4,
+ 'downloader/response_status_count/200': 4,
+ 'elapsed_time_seconds': 9.616926,
+ 'finish_reason': 'finished',
+ 'finish_time': datetime.datetime(2026, 4, 21, 3, 41, 21, 363384, tzinfo=datetime.timezone.utc),
+ 'httpcompression/response_bytes': 64692,
+ 'httpcompression/response_count': 4,
+ 'log_count/ERROR': 1,
+ 'log_count/INFO': 17,
+ 'log_count/WARNING': 4,
+ 'memusage/max': 87392256,
+ 'memusage/startup': 87392256,
+ 'request_depth_max': 3,
+ 'response_received_count': 4,
+ 'scheduler/dequeued': 4,
+ 'scheduler/dequeued/memory': 4,
+ 'scheduler/enqueued': 4,
+ 'scheduler/enqueued/memory': 4,
+ 'start_time': datetime.datetime(2026, 4, 21, 3, 41, 11, 746458, tzinfo=datetime.timezone.utc)}
+2026-04-21 11:41:21 - scrapy.core.engine - INFO - engine.py:463 - Spider closed (finished)
+2026-04-21 11:41:56 - scrapy.utils.log - INFO - log.py:179 - Scrapy 2.11.2 started (bot: JobCrawlerProject)
+2026-04-21 11:41:56 - scrapy.utils.log - INFO - log.py:188 - Versions: lxml 6.1.0.0, libxml2 2.9.13, cssselect 1.2.0, parsel 1.9.1, w3lib 2.2.1, Twisted 25.5.0, Python 3.8.10 (v3.8.10:3d8993a744, May  3 2021, 09:09:08) - [Clang 12.0.5 (clang-1205.0.22.9)], pyOpenSSL 26.0.0 (OpenSSL 3.5.6 7 Apr 2026), cryptography 46.0.7, Platform macOS-15.3.2-arm64-arm-64bit
+2026-04-21 11:41:56 - scrapy.addons - INFO - addons.py:47 - Enabled addons:
+[]
+2026-04-21 11:41:56 - py.warnings - WARNING - warnings.py:109 - /Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/scrapy/utils/request.py:254: ScrapyDeprecationWarning: '2.6' is a deprecated value for the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting.
+
+It is also the default value. In other words, it is normal to get this warning if you have not defined a value for the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting. This is so for backward compatibility reasons, but it will change in a future version of Scrapy.
+
+See the documentation of the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting for information on how to handle this deprecation.
+  return cls(crawler)
+
+2026-04-21 11:41:56 - scrapy.extensions.telnet - INFO - telnet.py:58 - Telnet Password: 4dbcff1b20c17169
+2026-04-21 11:41:56 - scrapy.middleware - INFO - middleware.py:78 - Enabled extensions:
+['scrapy.extensions.corestats.CoreStats',
+ 'scrapy.extensions.telnet.TelnetConsole',
+ 'scrapy.extensions.memusage.MemoryUsage',
+ 'scrapy.extensions.logstats.LogStats']
+2026-04-21 11:41:56 - scrapy.crawler - INFO - crawler.py:138 - Overridden settings:
+{'BOT_NAME': 'JobCrawlerProject',
+ 'CONCURRENT_REQUESTS': 32,
+ 'DOWNLOAD_DELAY': 3,
+ 'FEED_EXPORT_ENCODING': 'utf-8',
+ 'LOG_FILE': 'JobCrawlerProject/logs/spider_20260421.log',
+ 'LOG_FORMAT': '%(asctime)s - %(name)s - %(levelname)s - '
+               '%(filename)s:%(lineno)d - %(message)s',
+ 'LOG_LEVEL': 'INFO',
+ 'NEWSPIDER_MODULE': 'JobCrawlerProject.spiders',
+ 'SPIDER_MODULES': ['JobCrawlerProject.spiders'],
+ 'USER_AGENT': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
+               '(KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36'}
+2026-04-21 11:41:56 - scrapy.middleware - INFO - middleware.py:78 - Enabled downloader middlewares:
+['scrapy.downloadermiddlewares.offsite.OffsiteMiddleware',
+ 'scrapy.downloadermiddlewares.httpauth.HttpAuthMiddleware',
+ 'scrapy.downloadermiddlewares.downloadtimeout.DownloadTimeoutMiddleware',
+ 'scrapy.downloadermiddlewares.defaultheaders.DefaultHeadersMiddleware',
+ 'scrapy.downloadermiddlewares.useragent.UserAgentMiddleware',
+ 'scrapy.downloadermiddlewares.retry.RetryMiddleware',
+ 'scrapy.downloadermiddlewares.redirect.MetaRefreshMiddleware',
+ 'scrapy.downloadermiddlewares.httpcompression.HttpCompressionMiddleware',
+ 'scrapy.downloadermiddlewares.redirect.RedirectMiddleware',
+ 'scrapy.downloadermiddlewares.cookies.CookiesMiddleware',
+ 'scrapy.downloadermiddlewares.httpproxy.HttpProxyMiddleware',
+ 'scrapy.downloadermiddlewares.stats.DownloaderStats']
+2026-04-21 11:41:56 - scrapy.middleware - INFO - middleware.py:78 - Enabled spider middlewares:
+['scrapy.spidermiddlewares.httperror.HttpErrorMiddleware',
+ 'scrapy.spidermiddlewares.referer.RefererMiddleware',
+ 'scrapy.spidermiddlewares.urllength.UrlLengthMiddleware',
+ 'scrapy.spidermiddlewares.depth.DepthMiddleware']
+2026-04-21 11:41:56 - scrapy.middleware - INFO - middleware.py:78 - Enabled item pipelines:
+['JobCrawlerProject.pipelines.JobcrawlerprojectPipeline']
+2026-04-21 11:41:56 - scrapy.core.engine - INFO - engine.py:370 - Spider opened
+2026-04-21 11:41:56 - bossSpider - INFO - pipelines.py:47 - [JobInfoDbPipeline]数据库连接已建立
+2026-04-21 11:41:56 - scrapy.extensions.logstats - INFO - logstats.py:54 - Crawled 0 pages (at 0 pages/min), scraped 0 items (at 0 items/min)
+2026-04-21 11:41:56 - scrapy.extensions.telnet - INFO - telnet.py:70 - Telnet console listening on 127.0.0.1:6023
+2026-04-21 11:41:57 - bossSpider - INFO - bossSpider.py:71 - [BossSpider]城市参数:{'北京': 101010100}
+2026-04-21 11:41:57 - bossSpider - INFO - bossSpider.py:89 - [BossSpider]请求参数:{'city': '101010100', 'query': 'Python', 'jobType': '1901', 'page': '1', 'pageSize': '5'}
+2026-04-21 11:41:57 - bossSpider - INFO - bossSpider.py:90 - [BossSpider]请求URL:https://www.zhipin.com/wapi/zpgeek/search/joblist.json
+2026-04-21 11:41:59 - bossSpider - WARNING - bossSpider.py:157 - [BossSpider]API failed (message=您的环境存在异常.) on https://www.zhipin.com/wapi/zpgeek/search/joblist.json, 
+2026-04-21 11:41:59 - bossSpider - INFO - bossSpider.py:205 - retry 1/3
+将在 5 秒后重试...
+2026-04-21 11:42:03 - bossSpider - WARNING - bossSpider.py:157 - [BossSpider]API failed (message=您的环境存在异常.) on https://www.zhipin.com/wapi/zpgeek/search/joblist.json, 
+2026-04-21 11:42:03 - bossSpider - INFO - bossSpider.py:205 - retry 2/3
+将在 10 秒后重试...
+2026-04-21 11:42:07 - bossSpider - WARNING - bossSpider.py:157 - [BossSpider]API failed (message=您的环境存在异常.) on https://www.zhipin.com/wapi/zpgeek/search/joblist.json, 
+2026-04-21 11:42:07 - bossSpider - ERROR - bossSpider.py:197 - 达到最大重试次数，放弃: https://www.zhipin.com/wapi/zpgeek/search/joblist.json
+2026-04-21 11:42:07 - scrapy.core.engine - INFO - engine.py:422 - Closing spider (finished)
+2026-04-21 11:42:07 - bossSpider - INFO - pipelines.py:81 - [JobInfoDbPipeline]数据库连接已关闭
+2026-04-21 11:42:07 - scrapy.statscollectors - INFO - statscollectors.py:58 - Dumping Scrapy stats:
+{'downloader/request_bytes': 2998,
+ 'downloader/request_count': 4,
+ 'downloader/request_method_count/GET': 1,
+ 'downloader/request_method_count/POST': 3,
+ 'downloader/response_bytes': 12841,
+ 'downloader/response_count': 4,
+ 'downloader/response_status_count/200': 4,
+ 'elapsed_time_seconds': 11.261216,
+ 'finish_reason': 'finished',
+ 'finish_time': datetime.datetime(2026, 4, 21, 3, 42, 7, 861074, tzinfo=datetime.timezone.utc),
+ 'httpcompression/response_bytes': 64692,
+ 'httpcompression/response_count': 4,
+ 'log_count/ERROR': 1,
+ 'log_count/INFO': 17,
+ 'log_count/WARNING': 4,
+ 'memusage/max': 87801856,
+ 'memusage/startup': 87801856,
+ 'request_depth_max': 3,
+ 'response_received_count': 4,
+ 'scheduler/dequeued': 4,
+ 'scheduler/dequeued/memory': 4,
+ 'scheduler/enqueued': 4,
+ 'scheduler/enqueued/memory': 4,
+ 'start_time': datetime.datetime(2026, 4, 21, 3, 41, 56, 599858, tzinfo=datetime.timezone.utc)}
+2026-04-21 11:42:07 - scrapy.core.engine - INFO - engine.py:463 - Spider closed (finished)
+2026-04-21 13:53:30 - scrapy.utils.log - INFO - log.py:179 - Scrapy 2.11.2 started (bot: JobCrawlerProject)
+2026-04-21 13:53:30 - scrapy.utils.log - INFO - log.py:188 - Versions: lxml 6.1.0.0, libxml2 2.9.13, cssselect 1.2.0, parsel 1.9.1, w3lib 2.2.1, Twisted 25.5.0, Python 3.8.10 (v3.8.10:3d8993a744, May  3 2021, 09:09:08) - [Clang 12.0.5 (clang-1205.0.22.9)], pyOpenSSL 26.0.0 (OpenSSL 3.5.6 7 Apr 2026), cryptography 46.0.7, Platform macOS-15.3.2-arm64-arm-64bit
+2026-04-21 13:53:30 - scrapy.addons - INFO - addons.py:47 - Enabled addons:
+[]
+2026-04-21 13:53:30 - py.warnings - WARNING - warnings.py:109 - /Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/scrapy/utils/request.py:254: ScrapyDeprecationWarning: '2.6' is a deprecated value for the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting.
+
+It is also the default value. In other words, it is normal to get this warning if you have not defined a value for the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting. This is so for backward compatibility reasons, but it will change in a future version of Scrapy.
+
+See the documentation of the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting for information on how to handle this deprecation.
+  return cls(crawler)
+
+2026-04-21 13:53:30 - scrapy.extensions.telnet - INFO - telnet.py:58 - Telnet Password: fd6a976cfcf6c724
+2026-04-21 13:53:30 - scrapy.middleware - INFO - middleware.py:78 - Enabled extensions:
+['scrapy.extensions.corestats.CoreStats',
+ 'scrapy.extensions.telnet.TelnetConsole',
+ 'scrapy.extensions.memusage.MemoryUsage',
+ 'scrapy.extensions.logstats.LogStats']
+2026-04-21 13:53:30 - scrapy.crawler - INFO - crawler.py:138 - Overridden settings:
+{'BOT_NAME': 'JobCrawlerProject',
+ 'CONCURRENT_REQUESTS': 32,
+ 'DOWNLOAD_DELAY': 3,
+ 'FEED_EXPORT_ENCODING': 'utf-8',
+ 'LOG_FILE': 'JobCrawlerProject/logs/spider_20260421.log',
+ 'LOG_FORMAT': '%(asctime)s - %(name)s - %(levelname)s - '
+               '%(filename)s:%(lineno)d - %(message)s',
+ 'LOG_LEVEL': 'INFO',
+ 'NEWSPIDER_MODULE': 'JobCrawlerProject.spiders',
+ 'SPIDER_MODULES': ['JobCrawlerProject.spiders'],
+ 'USER_AGENT': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
+               '(KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36'}
+2026-04-21 13:53:31 - scrapy.middleware - INFO - middleware.py:78 - Enabled downloader middlewares:
+['scrapy.downloadermiddlewares.offsite.OffsiteMiddleware',
+ 'JobCrawlerProject.middlewares.LazyRequestMiddleware',
+ 'scrapy.downloadermiddlewares.httpauth.HttpAuthMiddleware',
+ 'scrapy.downloadermiddlewares.downloadtimeout.DownloadTimeoutMiddleware',
+ 'scrapy.downloadermiddlewares.defaultheaders.DefaultHeadersMiddleware',
+ 'scrapy.downloadermiddlewares.useragent.UserAgentMiddleware',
+ 'JobCrawlerProject.middlewares.JobcrawlerprojectSpiderMiddleware',
+ 'scrapy.downloadermiddlewares.retry.RetryMiddleware',
+ 'scrapy.downloadermiddlewares.redirect.MetaRefreshMiddleware',
+ 'scrapy.downloadermiddlewares.httpcompression.HttpCompressionMiddleware',
+ 'scrapy.downloadermiddlewares.redirect.RedirectMiddleware',
+ 'scrapy.downloadermiddlewares.cookies.CookiesMiddleware',
+ 'scrapy.downloadermiddlewares.httpproxy.HttpProxyMiddleware',
+ 'scrapy.downloadermiddlewares.stats.DownloaderStats']
+2026-04-21 13:53:31 - scrapy.middleware - INFO - middleware.py:78 - Enabled spider middlewares:
+['scrapy.spidermiddlewares.httperror.HttpErrorMiddleware',
+ 'scrapy.spidermiddlewares.referer.RefererMiddleware',
+ 'scrapy.spidermiddlewares.urllength.UrlLengthMiddleware',
+ 'scrapy.spidermiddlewares.depth.DepthMiddleware']
+2026-04-21 13:53:31 - scrapy.middleware - INFO - middleware.py:78 - Enabled item pipelines:
+['JobCrawlerProject.pipelines.JobcrawlerprojectPipeline']
+2026-04-21 13:53:31 - scrapy.core.engine - INFO - engine.py:370 - Spider opened
+2026-04-21 13:53:31 - bossSpider - INFO - pipelines.py:47 - [JobInfoDbPipeline]数据库连接已建立
+2026-04-21 13:53:31 - scrapy.extensions.logstats - INFO - logstats.py:54 - Crawled 0 pages (at 0 pages/min), scraped 0 items (at 0 items/min)
+2026-04-21 13:53:31 - bossSpider - INFO - middlewares.py:99 - Spider opened: bossSpider
+2026-04-21 13:53:31 - scrapy.extensions.telnet - INFO - telnet.py:70 - Telnet console listening on 127.0.0.1:6023
+2026-04-21 13:53:45 - bossSpider - INFO - bossSpider.py:71 - [BossSpider]城市参数:{'北京': 101010100}
+2026-04-21 13:53:45 - bossSpider - INFO - bossSpider.py:89 - [BossSpider]请求参数:{'city': '101010100', 'query': 'Python', 'jobType': '1901', 'page': '1', 'pageSize': '5'}
+2026-04-21 13:53:45 - bossSpider - INFO - bossSpider.py:90 - [BossSpider]请求URL:https://www.zhipin.com/wapi/zpgeek/search/joblist.json
+2026-04-21 13:53:46 - bossSpider - WARNING - bossSpider.py:157 - [BossSpider]API failed (message=用户未登录) on https://www.zhipin.com/wapi/zpgeek/search/joblist.json, 
+2026-04-21 13:53:46 - bossSpider - INFO - bossSpider.py:205 - retry 1/3
+将在 5 秒后重试...
+2026-04-21 13:54:02 - scrapy.downloadermiddlewares.retry - ERROR - retry.py:128 - Gave up retrying <POST https://www.zhipin.com/wapi/zpgeek/search/joblist.json> (failed 3 times): [<twisted.python.failure.Failure twisted.internet.error.ConnectionDone: Connection was closed cleanly.>]
+2026-04-21 13:54:03 - scrapy.core.scraper - ERROR - scraper.py:334 - Error downloading <POST https://www.zhipin.com/wapi/zpgeek/search/joblist.json>
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/twisted/internet/defer.py", line 1853, in _inlineCallbacks
+    result = context.run(
+  File "/Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/twisted/python/failure.py", line 467, in throwExceptionIntoGenerator
+    return g.throw(self.value.with_traceback(self.tb))
+  File "/Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/scrapy/core/downloader/middleware.py", line 54, in process_request
+    return (yield download_func(request=request, spider=spider))
+twisted.web._newclient.ResponseNeverReceived: [<twisted.python.failure.Failure twisted.internet.error.ConnectionDone: Connection was closed cleanly.>]
+2026-04-21 13:54:03 - scrapy.core.engine - INFO - engine.py:422 - Closing spider (finished)
+2026-04-21 13:54:03 - bossSpider - INFO - pipelines.py:81 - [JobInfoDbPipeline]数据库连接已关闭
+2026-04-21 13:54:03 - scrapy.statscollectors - INFO - statscollectors.py:58 - Dumping Scrapy stats:
+{'downloader/exception_count': 1,
+ 'downloader/exception_type_count/twisted.web._newclient.ResponseNeverReceived': 1,
+ 'downloader/request_bytes': 5204,
+ 'downloader/request_count': 3,
+ 'downloader/request_method_count/GET': 1,
+ 'downloader/request_method_count/POST': 2,
+ 'downloader/response_bytes': 12217,
+ 'downloader/response_count': 2,
+ 'downloader/response_status_count/200': 2,
+ 'elapsed_time_seconds': 31.965044,
+ 'finish_reason': 'finished',
+ 'finish_time': datetime.datetime(2026, 4, 21, 5, 54, 3, 173625, tzinfo=datetime.timezone.utc),
+ 'httpcompression/response_bytes': 64294,
+ 'httpcompression/response_count': 2,
+ 'log_count/ERROR': 2,
+ 'log_count/INFO': 17,
+ 'log_count/WARNING': 2,
+ 'memusage/max': 110346240,
+ 'memusage/startup': 110346240,
+ 'request_depth_max': 2,
+ 'response_received_count': 2,
+ 'retry/max_reached': 1,
+ 'scheduler/dequeued': 3,
+ 'scheduler/dequeued/memory': 3,
+ 'scheduler/enqueued': 3,
+ 'scheduler/enqueued/memory': 3,
+ 'start_time': datetime.datetime(2026, 4, 21, 5, 53, 31, 208581, tzinfo=datetime.timezone.utc)}
+2026-04-21 13:54:03 - scrapy.core.engine - INFO - engine.py:463 - Spider closed (finished)
+2026-04-21 13:56:47 - scrapy.utils.log - INFO - log.py:179 - Scrapy 2.11.2 started (bot: JobCrawlerProject)
+2026-04-21 13:56:47 - scrapy.utils.log - INFO - log.py:188 - Versions: lxml 6.1.0.0, libxml2 2.9.13, cssselect 1.2.0, parsel 1.9.1, w3lib 2.2.1, Twisted 25.5.0, Python 3.8.10 (v3.8.10:3d8993a744, May  3 2021, 09:09:08) - [Clang 12.0.5 (clang-1205.0.22.9)], pyOpenSSL 26.0.0 (OpenSSL 3.5.6 7 Apr 2026), cryptography 46.0.7, Platform macOS-15.3.2-arm64-arm-64bit
+2026-04-21 13:56:47 - scrapy.addons - INFO - addons.py:47 - Enabled addons:
+[]
+2026-04-21 13:56:47 - py.warnings - WARNING - warnings.py:109 - /Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/scrapy/utils/request.py:254: ScrapyDeprecationWarning: '2.6' is a deprecated value for the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting.
+
+It is also the default value. In other words, it is normal to get this warning if you have not defined a value for the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting. This is so for backward compatibility reasons, but it will change in a future version of Scrapy.
+
+See the documentation of the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting for information on how to handle this deprecation.
+  return cls(crawler)
+
+2026-04-21 13:56:47 - scrapy.extensions.telnet - INFO - telnet.py:58 - Telnet Password: f2af92011ae9fbc7
+2026-04-21 13:56:47 - scrapy.middleware - INFO - middleware.py:78 - Enabled extensions:
+['scrapy.extensions.corestats.CoreStats',
+ 'scrapy.extensions.telnet.TelnetConsole',
+ 'scrapy.extensions.memusage.MemoryUsage',
+ 'scrapy.extensions.logstats.LogStats']
+2026-04-21 13:56:47 - scrapy.crawler - INFO - crawler.py:138 - Overridden settings:
+{'BOT_NAME': 'JobCrawlerProject',
+ 'CONCURRENT_REQUESTS': 32,
+ 'DOWNLOAD_DELAY': 3,
+ 'FEED_EXPORT_ENCODING': 'utf-8',
+ 'LOG_FILE': 'JobCrawlerProject/logs/spider_20260421.log',
+ 'LOG_FORMAT': '%(asctime)s - %(name)s - %(levelname)s - '
+               '%(filename)s:%(lineno)d - %(message)s',
+ 'LOG_LEVEL': 'INFO',
+ 'NEWSPIDER_MODULE': 'JobCrawlerProject.spiders',
+ 'SPIDER_MODULES': ['JobCrawlerProject.spiders'],
+ 'USER_AGENT': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
+               '(KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36'}
+2026-04-21 13:56:48 - scrapy.middleware - INFO - middleware.py:78 - Enabled downloader middlewares:
+['scrapy.downloadermiddlewares.offsite.OffsiteMiddleware',
+ 'JobCrawlerProject.middlewares.LazyRequestMiddleware',
+ 'scrapy.downloadermiddlewares.httpauth.HttpAuthMiddleware',
+ 'scrapy.downloadermiddlewares.downloadtimeout.DownloadTimeoutMiddleware',
+ 'scrapy.downloadermiddlewares.defaultheaders.DefaultHeadersMiddleware',
+ 'scrapy.downloadermiddlewares.useragent.UserAgentMiddleware',
+ 'JobCrawlerProject.middlewares.JobcrawlerprojectSpiderMiddleware',
+ 'scrapy.downloadermiddlewares.retry.RetryMiddleware',
+ 'scrapy.downloadermiddlewares.redirect.MetaRefreshMiddleware',
+ 'scrapy.downloadermiddlewares.httpcompression.HttpCompressionMiddleware',
+ 'scrapy.downloadermiddlewares.redirect.RedirectMiddleware',
+ 'scrapy.downloadermiddlewares.cookies.CookiesMiddleware',
+ 'scrapy.downloadermiddlewares.httpproxy.HttpProxyMiddleware',
+ 'scrapy.downloadermiddlewares.stats.DownloaderStats']
+2026-04-21 13:56:48 - scrapy.middleware - INFO - middleware.py:78 - Enabled spider middlewares:
+['scrapy.spidermiddlewares.httperror.HttpErrorMiddleware',
+ 'scrapy.spidermiddlewares.referer.RefererMiddleware',
+ 'scrapy.spidermiddlewares.urllength.UrlLengthMiddleware',
+ 'scrapy.spidermiddlewares.depth.DepthMiddleware']
+2026-04-21 13:56:48 - scrapy.middleware - INFO - middleware.py:78 - Enabled item pipelines:
+['JobCrawlerProject.pipelines.JobcrawlerprojectPipeline']
+2026-04-21 13:56:48 - scrapy.core.engine - INFO - engine.py:370 - Spider opened
+2026-04-21 13:56:48 - bossSpider - INFO - pipelines.py:47 - [JobInfoDbPipeline]数据库连接已建立
+2026-04-21 13:56:48 - scrapy.extensions.logstats - INFO - logstats.py:54 - Crawled 0 pages (at 0 pages/min), scraped 0 items (at 0 items/min)
+2026-04-21 13:56:48 - bossSpider - INFO - middlewares.py:99 - Spider opened: bossSpider
+2026-04-21 13:56:48 - scrapy.extensions.telnet - INFO - telnet.py:70 - Telnet console listening on 127.0.0.1:6023
+2026-04-21 13:57:00 - bossSpider - INFO - bossSpider.py:71 - [BossSpider]城市参数:{'北京': 101010100}
+2026-04-21 13:57:00 - bossSpider - INFO - bossSpider.py:89 - [BossSpider]请求参数:{'city': '101010100', 'query': 'Python', 'jobType': '1901', 'page': '1', 'pageSize': '5'}
+2026-04-21 13:57:00 - bossSpider - INFO - bossSpider.py:90 - [BossSpider]请求URL:https://www.zhipin.com/wapi/zpgeek/search/joblist.json
+2026-04-21 13:57:03 - bossSpider - INFO - bossSpider.py:151 - [BossSpider]爬取岗位列表:https://www.zhipin.com/wapi/zpitem/web/competitive/jobDetail.json
+2026-04-21 13:57:03 - bossSpider - INFO - bossSpider.py:151 - [BossSpider]爬取岗位列表:https://www.zhipin.com/wapi/zpitem/web/competitive/jobDetail.json
+2026-04-21 13:57:03 - bossSpider - INFO - bossSpider.py:151 - [BossSpider]爬取岗位列表:https://www.zhipin.com/wapi/zpitem/web/competitive/jobDetail.json
+2026-04-21 13:57:03 - bossSpider - INFO - bossSpider.py:151 - [BossSpider]爬取岗位列表:https://www.zhipin.com/wapi/zpitem/web/competitive/jobDetail.json
+2026-04-21 13:57:03 - bossSpider - INFO - bossSpider.py:151 - [BossSpider]爬取岗位列表:https://www.zhipin.com/wapi/zpitem/web/competitive/jobDetail.json
+2026-04-21 13:57:03 - scrapy.core.engine - INFO - engine.py:422 - Closing spider (finished)
+2026-04-21 13:57:03 - bossSpider - INFO - pipelines.py:81 - [JobInfoDbPipeline]数据库连接已关闭
+2026-04-21 13:57:03 - scrapy.statscollectors - INFO - statscollectors.py:58 - Dumping Scrapy stats:
+{'downloader/request_bytes': 3979,
+ 'downloader/request_count': 2,
+ 'downloader/request_method_count/GET': 1,
+ 'downloader/request_method_count/POST': 1,
+ 'downloader/response_bytes': 16319,
+ 'downloader/response_count': 2,
+ 'downloader/response_status_count/200': 2,
+ 'elapsed_time_seconds': 15.70168,
+ 'finish_reason': 'finished',
+ 'finish_time': datetime.datetime(2026, 4, 21, 5, 57, 3, 874293, tzinfo=datetime.timezone.utc),
+ 'httpcompression/response_bytes': 73375,
+ 'httpcompression/response_count': 2,
+ 'item_scraped_count': 5,
+ 'log_count/INFO': 21,
+ 'log_count/WARNING': 1,
+ 'memusage/max': 110067712,
+ 'memusage/startup': 110067712,
+ 'request_depth_max': 1,
+ 'response_received_count': 2,
+ 'scheduler/dequeued': 2,
+ 'scheduler/dequeued/memory': 2,
+ 'scheduler/enqueued': 2,
+ 'scheduler/enqueued/memory': 2,
+ 'start_time': datetime.datetime(2026, 4, 21, 5, 56, 48, 172613, tzinfo=datetime.timezone.utc)}
+2026-04-21 13:57:03 - scrapy.core.engine - INFO - engine.py:463 - Spider closed (finished)
+2026-04-21 13:59:21 - scrapy.utils.log - INFO - log.py:179 - Scrapy 2.11.2 started (bot: JobCrawlerProject)
+2026-04-21 13:59:21 - scrapy.utils.log - INFO - log.py:188 - Versions: lxml 6.1.0.0, libxml2 2.9.13, cssselect 1.2.0, parsel 1.9.1, w3lib 2.2.1, Twisted 25.5.0, Python 3.8.10 (v3.8.10:3d8993a744, May  3 2021, 09:09:08) - [Clang 12.0.5 (clang-1205.0.22.9)], pyOpenSSL 26.0.0 (OpenSSL 3.5.6 7 Apr 2026), cryptography 46.0.7, Platform macOS-15.3.2-arm64-arm-64bit
+2026-04-21 13:59:21 - scrapy.addons - INFO - addons.py:47 - Enabled addons:
+[]
+2026-04-21 13:59:21 - py.warnings - WARNING - warnings.py:109 - /Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/scrapy/utils/request.py:254: ScrapyDeprecationWarning: '2.6' is a deprecated value for the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting.
+
+It is also the default value. In other words, it is normal to get this warning if you have not defined a value for the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting. This is so for backward compatibility reasons, but it will change in a future version of Scrapy.
+
+See the documentation of the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting for information on how to handle this deprecation.
+  return cls(crawler)
+
+2026-04-21 13:59:21 - scrapy.extensions.telnet - INFO - telnet.py:58 - Telnet Password: f1a876b16d97feb8
+2026-04-21 13:59:21 - scrapy.middleware - INFO - middleware.py:78 - Enabled extensions:
+['scrapy.extensions.corestats.CoreStats',
+ 'scrapy.extensions.telnet.TelnetConsole',
+ 'scrapy.extensions.memusage.MemoryUsage',
+ 'scrapy.extensions.logstats.LogStats']
+2026-04-21 13:59:21 - scrapy.crawler - INFO - crawler.py:138 - Overridden settings:
+{'BOT_NAME': 'JobCrawlerProject',
+ 'CONCURRENT_REQUESTS': 32,
+ 'DOWNLOAD_DELAY': 3,
+ 'FEED_EXPORT_ENCODING': 'utf-8',
+ 'LOG_FILE': 'JobCrawlerProject/logs/spider_20260421.log',
+ 'LOG_FORMAT': '%(asctime)s - %(name)s - %(levelname)s - '
+               '%(filename)s:%(lineno)d - %(message)s',
+ 'LOG_LEVEL': 'INFO',
+ 'NEWSPIDER_MODULE': 'JobCrawlerProject.spiders',
+ 'SPIDER_MODULES': ['JobCrawlerProject.spiders'],
+ 'USER_AGENT': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
+               '(KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36'}
+2026-04-21 13:59:21 - scrapy.middleware - INFO - middleware.py:78 - Enabled downloader middlewares:
+['scrapy.downloadermiddlewares.offsite.OffsiteMiddleware',
+ 'JobCrawlerProject.middlewares.LazyRequestMiddleware',
+ 'scrapy.downloadermiddlewares.httpauth.HttpAuthMiddleware',
+ 'scrapy.downloadermiddlewares.downloadtimeout.DownloadTimeoutMiddleware',
+ 'scrapy.downloadermiddlewares.defaultheaders.DefaultHeadersMiddleware',
+ 'scrapy.downloadermiddlewares.useragent.UserAgentMiddleware',
+ 'JobCrawlerProject.middlewares.JobcrawlerprojectSpiderMiddleware',
+ 'scrapy.downloadermiddlewares.retry.RetryMiddleware',
+ 'scrapy.downloadermiddlewares.redirect.MetaRefreshMiddleware',
+ 'scrapy.downloadermiddlewares.httpcompression.HttpCompressionMiddleware',
+ 'scrapy.downloadermiddlewares.redirect.RedirectMiddleware',
+ 'scrapy.downloadermiddlewares.cookies.CookiesMiddleware',
+ 'scrapy.downloadermiddlewares.httpproxy.HttpProxyMiddleware',
+ 'scrapy.downloadermiddlewares.stats.DownloaderStats']
+2026-04-21 13:59:21 - scrapy.middleware - INFO - middleware.py:78 - Enabled spider middlewares:
+['scrapy.spidermiddlewares.httperror.HttpErrorMiddleware',
+ 'scrapy.spidermiddlewares.referer.RefererMiddleware',
+ 'scrapy.spidermiddlewares.urllength.UrlLengthMiddleware',
+ 'scrapy.spidermiddlewares.depth.DepthMiddleware']
+2026-04-21 13:59:21 - scrapy.middleware - INFO - middleware.py:78 - Enabled item pipelines:
+['JobCrawlerProject.pipelines.JobcrawlerprojectPipeline']
+2026-04-21 13:59:21 - scrapy.core.engine - INFO - engine.py:370 - Spider opened
+2026-04-21 13:59:21 - bossSpider - INFO - pipelines.py:47 - [JobInfoDbPipeline]数据库连接已建立
+2026-04-21 13:59:21 - scrapy.extensions.logstats - INFO - logstats.py:54 - Crawled 0 pages (at 0 pages/min), scraped 0 items (at 0 items/min)
+2026-04-21 13:59:21 - bossSpider - INFO - middlewares.py:99 - Spider opened: bossSpider
+2026-04-21 13:59:21 - scrapy.extensions.telnet - INFO - telnet.py:70 - Telnet console listening on 127.0.0.1:6023
+2026-04-21 13:59:33 - bossSpider - ERROR - bossSpider.py:53 - [BossSpider]城市编码错误: 广州、上海、北京
+2026-04-21 13:59:33 - scrapy.core.scraper - ERROR - scraper.py:237 - Spider error processing <GET https://www.zhipin.com/wapi/zpgeek/common/data/city/site.json> (referer: https://www.zhipin.com/web/geek/jobs?city=100010000&query=python)
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/scrapy/utils/defer.py", line 279, in iter_errback
+    yield next(it)
+  File "/Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/scrapy/utils/python.py", line 350, in __next__
+    return next(self.data)
+  File "/Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/scrapy/utils/python.py", line 350, in __next__
+    return next(self.data)
+  File "/Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/scrapy/core/spidermw.py", line 106, in process_sync
+    for r in iterable:
+  File "/Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/scrapy/spidermiddlewares/referer.py", line 352, in <genexpr>
+    return (self._set_referer(r, response) for r in result or ())
+  File "/Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/scrapy/core/spidermw.py", line 106, in process_sync
+    for r in iterable:
+  File "/Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/scrapy/spidermiddlewares/urllength.py", line 27, in <genexpr>
+    return (r for r in result or () if self._filter(r, spider))
+  File "/Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/scrapy/core/spidermw.py", line 106, in process_sync
+    for r in iterable:
+  File "/Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/scrapy/spidermiddlewares/depth.py", line 31, in <genexpr>
+    return (r for r in result or () if self._filter(r, response, spider))
+  File "/Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/scrapy/core/spidermw.py", line 106, in process_sync
+    for r in iterable:
+  File "/Users/yangchaoyi/mycode1/mycode2/2026/AI/smart-doc/JobCrawlerSystem/Scrapy/JobCrawlerProject/JobCrawlerProject/spiders/bossSpider.py", line 71, in _handle_city_codes_response
+    self.logger.info(f"[BossSpider]城市参数:{city_dict}")
+UnboundLocalError: local variable 'city_dict' referenced before assignment
+2026-04-21 13:59:33 - scrapy.core.engine - INFO - engine.py:422 - Closing spider (finished)
+2026-04-21 13:59:33 - bossSpider - INFO - pipelines.py:81 - [JobInfoDbPipeline]数据库连接已关闭
+2026-04-21 13:59:33 - scrapy.statscollectors - INFO - statscollectors.py:58 - Dumping Scrapy stats:
+{'downloader/request_bytes': 1948,
+ 'downloader/request_count': 1,
+ 'downloader/request_method_count/GET': 1,
+ 'downloader/response_bytes': 11727,
+ 'downloader/response_count': 1,
+ 'downloader/response_status_count/200': 1,
+ 'elapsed_time_seconds': 11.617057,
+ 'finish_reason': 'finished',
+ 'finish_time': datetime.datetime(2026, 4, 21, 5, 59, 33, 537393, tzinfo=datetime.timezone.utc),
+ 'httpcompression/response_bytes': 64239,
+ 'httpcompression/response_count': 1,
+ 'log_count/ERROR': 2,
+ 'log_count/INFO': 13,
+ 'log_count/WARNING': 1,
+ 'memusage/max': 110755840,
+ 'memusage/startup': 110755840,
+ 'response_received_count': 1,
+ 'scheduler/dequeued': 1,
+ 'scheduler/dequeued/memory': 1,
+ 'scheduler/enqueued': 1,
+ 'scheduler/enqueued/memory': 1,
+ 'spider_exceptions/UnboundLocalError': 1,
+ 'start_time': datetime.datetime(2026, 4, 21, 5, 59, 21, 920336, tzinfo=datetime.timezone.utc)}
+2026-04-21 13:59:33 - scrapy.core.engine - INFO - engine.py:463 - Spider closed (finished)
+2026-04-21 14:06:35 - scrapy.utils.log - INFO - log.py:179 - Scrapy 2.11.2 started (bot: JobCrawlerProject)
+2026-04-21 14:06:35 - scrapy.utils.log - INFO - log.py:188 - Versions: lxml 6.1.0.0, libxml2 2.9.13, cssselect 1.2.0, parsel 1.9.1, w3lib 2.2.1, Twisted 25.5.0, Python 3.8.10 (v3.8.10:3d8993a744, May  3 2021, 09:09:08) - [Clang 12.0.5 (clang-1205.0.22.9)], pyOpenSSL 26.0.0 (OpenSSL 3.5.6 7 Apr 2026), cryptography 46.0.7, Platform macOS-15.3.2-arm64-arm-64bit
+2026-04-21 14:06:35 - scrapy.addons - INFO - addons.py:47 - Enabled addons:
+[]
+2026-04-21 14:06:35 - py.warnings - WARNING - warnings.py:109 - /Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/site-packages/scrapy/utils/request.py:254: ScrapyDeprecationWarning: '2.6' is a deprecated value for the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting.
+
+It is also the default value. In other words, it is normal to get this warning if you have not defined a value for the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting. This is so for backward compatibility reasons, but it will change in a future version of Scrapy.
+
+See the documentation of the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting for information on how to handle this deprecation.
+  return cls(crawler)
+
+2026-04-21 14:06:35 - scrapy.extensions.telnet - INFO - telnet.py:58 - Telnet Password: dd958c214b206c4e
+2026-04-21 14:06:35 - scrapy.middleware - INFO - middleware.py:78 - Enabled extensions:
+['scrapy.extensions.corestats.CoreStats',
+ 'scrapy.extensions.telnet.TelnetConsole',
+ 'scrapy.extensions.memusage.MemoryUsage',
+ 'scrapy.extensions.logstats.LogStats']
+2026-04-21 14:06:35 - scrapy.crawler - INFO - crawler.py:138 - Overridden settings:
+{'BOT_NAME': 'JobCrawlerProject',
+ 'CONCURRENT_REQUESTS': 32,
+ 'DOWNLOAD_DELAY': 3,
+ 'FEED_EXPORT_ENCODING': 'utf-8',
+ 'LOG_FILE': 'JobCrawlerProject/logs/spider_20260421.log',
+ 'LOG_FORMAT': '%(asctime)s - %(name)s - %(levelname)s - '
+               '%(filename)s:%(lineno)d - %(message)s',
+ 'LOG_LEVEL': 'INFO',
+ 'NEWSPIDER_MODULE': 'JobCrawlerProject.spiders',
+ 'SPIDER_MODULES': ['JobCrawlerProject.spiders'],
+ 'USER_AGENT': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
+               '(KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36'}
+2026-04-21 14:06:35 - scrapy.middleware - INFO - middleware.py:78 - Enabled downloader middlewares:
+['scrapy.downloadermiddlewares.offsite.OffsiteMiddleware',
+ 'JobCrawlerProject.middlewares.LazyRequestMiddleware',
+ 'scrapy.downloadermiddlewares.httpauth.HttpAuthMiddleware',
+ 'scrapy.downloadermiddlewares.downloadtimeout.DownloadTimeoutMiddleware',
+ 'scrapy.downloadermiddlewares.defaultheaders.DefaultHeadersMiddleware',
+ 'scrapy.downloadermiddlewares.useragent.UserAgentMiddleware',
+ 'JobCrawlerProject.middlewares.JobcrawlerprojectSpiderMiddleware',
+ 'scrapy.downloadermiddlewares.retry.RetryMiddleware',
+ 'scrapy.downloadermiddlewares.redirect.MetaRefreshMiddleware',
+ 'scrapy.downloadermiddlewares.httpcompression.HttpCompressionMiddleware',
+ 'scrapy.downloadermiddlewares.redirect.RedirectMiddleware',
+ 'scrapy.downloadermiddlewares.cookies.CookiesMiddleware',
+ 'scrapy.downloadermiddlewares.httpproxy.HttpProxyMiddleware',
+ 'scrapy.downloadermiddlewares.stats.DownloaderStats']
+2026-04-21 14:06:35 - scrapy.middleware - INFO - middleware.py:78 - Enabled spider middlewares:
+['scrapy.spidermiddlewares.httperror.HttpErrorMiddleware',
+ 'scrapy.spidermiddlewares.referer.RefererMiddleware',
+ 'scrapy.spidermiddlewares.urllength.UrlLengthMiddleware',
+ 'scrapy.spidermiddlewares.depth.DepthMiddleware']
+2026-04-21 14:06:36 - scrapy.middleware - INFO - middleware.py:78 - Enabled item pipelines:
+['JobCrawlerProject.pipelines.JobcrawlerprojectPipeline']
+2026-04-21 14:06:36 - scrapy.core.engine - INFO - engine.py:370 - Spider opened
+2026-04-21 14:06:36 - bossSpider - INFO - pipelines.py:47 - [JobInfoDbPipeline]数据库连接已建立
+2026-04-21 14:06:36 - scrapy.extensions.logstats - INFO - logstats.py:54 - Crawled 0 pages (at 0 pages/min), scraped 0 items (at 0 items/min)
+2026-04-21 14:06:36 - bossSpider - INFO - middlewares.py:99 - Spider opened: bossSpider
+2026-04-21 14:06:36 - scrapy.extensions.telnet - INFO - telnet.py:70 - Telnet console listening on 127.0.0.1:6023
+2026-04-21 14:06:47 - bossSpider - INFO - bossSpider.py:71 - [BossSpider]城市参数:{'广州': 101280100}
+2026-04-21 14:06:47 - bossSpider - INFO - bossSpider.py:89 - [BossSpider]请求参数:{'city': '101280100', 'query': 'C4D', 'jobType': '1901', 'page': '1', 'pageSize': '15'}
+2026-04-21 14:06:47 - bossSpider - INFO - bossSpider.py:90 - [BossSpider]请求URL:https://www.zhipin.com/wapi/zpgeek/search/joblist.json
+2026-04-21 14:06:47 - bossSpider - INFO - bossSpider.py:89 - [BossSpider]请求参数:{'city': '101280100', 'query': 'C4D', 'jobType': '1901', 'page': '2', 'pageSize': '15'}
+2026-04-21 14:06:47 - bossSpider - INFO - bossSpider.py:90 - [BossSpider]请求URL:https://www.zhipin.com/wapi/zpgeek/search/joblist.json
+2026-04-21 14:06:51 - bossSpider - INFO - bossSpider.py:151 - [BossSpider]爬取岗位列表:https://www.zhipin.com/wapi/zpitem/web/competitive/jobDetail.json
+2026-04-21 14:06:51 - bossSpider - INFO - bossSpider.py:151 - [BossSpider]爬取岗位列表:https://www.zhipin.com/wapi/zpitem/web/competitive/jobDetail.json
+2026-04-21 14:06:51 - bossSpider - INFO - bossSpider.py:151 - [BossSpider]爬取岗位列表:https://www.zhipin.com/wapi/zpitem/web/competitive/jobDetail.json
+2026-04-21 14:06:51 - bossSpider - INFO - bossSpider.py:151 - [BossSpider]爬取岗位列表:https://www.zhipin.com/wapi/zpitem/web/competitive/jobDetail.json
+2026-04-21 14:06:51 - bossSpider - INFO - bossSpider.py:151 - [BossSpider]爬取岗位列表:https://www.zhipin.com/wapi/zpitem/web/competitive/jobDetail.json
+2026-04-21 14:06:51 - bossSpider - INFO - bossSpider.py:151 - [BossSpider]爬取岗位列表:https://www.zhipin.com/wapi/zpitem/web/competitive/jobDetail.json
+2026-04-21 14:06:51 - bossSpider - INFO - bossSpider.py:151 - [BossSpider]爬取岗位列表:https://www.zhipin.com/wapi/zpitem/web/competitive/jobDetail.json
+2026-04-21 14:06:51 - bossSpider - INFO - bossSpider.py:151 - [BossSpider]爬取岗位列表:https://www.zhipin.com/wapi/zpitem/web/competitive/jobDetail.json
+2026-04-21 14:06:51 - bossSpider - INFO - bossSpider.py:151 - [BossSpider]爬取岗位列表:https://www.zhipin.com/wapi/zpitem/web/competitive/jobDetail.json
+2026-04-21 14:06:51 - bossSpider - INFO - bossSpider.py:151 - [BossSpider]爬取岗位列表:https://www.zhipin.com/wapi/zpitem/web/competitive/jobDetail.json
+2026-04-21 14:06:51 - bossSpider - INFO - bossSpider.py:151 - [BossSpider]爬取岗位列表:https://www.zhipin.com/wapi/zpitem/web/competitive/jobDetail.json
+2026-04-21 14:06:51 - bossSpider - INFO - bossSpider.py:151 - [BossSpider]爬取岗位列表:https://www.zhipin.com/wapi/zpitem/web/competitive/jobDetail.json
+2026-04-21 14:06:51 - bossSpider - INFO - bossSpider.py:151 - [BossSpider]爬取岗位列表:https://www.zhipin.com/wapi/zpitem/web/competitive/jobDetail.json
+2026-04-21 14:06:51 - bossSpider - INFO - bossSpider.py:151 - [BossSpider]爬取岗位列表:https://www.zhipin.com/wapi/zpitem/web/competitive/jobDetail.json
+2026-04-21 14:06:51 - bossSpider - INFO - bossSpider.py:151 - [BossSpider]爬取岗位列表:https://www.zhipin.com/wapi/zpitem/web/competitive/jobDetail.json
+2026-04-21 14:06:54 - bossSpider - INFO - bossSpider.py:151 - [BossSpider]爬取岗位列表:https://www.zhipin.com/wapi/zpitem/web/competitive/jobDetail.json
+2026-04-21 14:06:54 - bossSpider - INFO - bossSpider.py:151 - [BossSpider]爬取岗位列表:https://www.zhipin.com/wapi/zpitem/web/competitive/jobDetail.json
+2026-04-21 14:06:54 - bossSpider - INFO - bossSpider.py:151 - [BossSpider]爬取岗位列表:https://www.zhipin.com/wapi/zpitem/web/competitive/jobDetail.json
+2026-04-21 14:06:54 - bossSpider - INFO - bossSpider.py:151 - [BossSpider]爬取岗位列表:https://www.zhipin.com/wapi/zpitem/web/competitive/jobDetail.json
+2026-04-21 14:06:54 - bossSpider - INFO - bossSpider.py:151 - [BossSpider]爬取岗位列表:https://www.zhipin.com/wapi/zpitem/web/competitive/jobDetail.json
+2026-04-21 14:06:54 - bossSpider - INFO - bossSpider.py:151 - [BossSpider]爬取岗位列表:https://www.zhipin.com/wapi/zpitem/web/competitive/jobDetail.json
+2026-04-21 14:06:54 - bossSpider - INFO - bossSpider.py:151 - [BossSpider]爬取岗位列表:https://www.zhipin.com/wapi/zpitem/web/competitive/jobDetail.json
+2026-04-21 14:06:54 - bossSpider - INFO - bossSpider.py:151 - [BossSpider]爬取岗位列表:https://www.zhipin.com/wapi/zpitem/web/competitive/jobDetail.json
+2026-04-21 14:06:54 - bossSpider - INFO - bossSpider.py:151 - [BossSpider]爬取岗位列表:https://www.zhipin.com/wapi/zpitem/web/competitive/jobDetail.json
+2026-04-21 14:06:54 - bossSpider - INFO - bossSpider.py:151 - [BossSpider]爬取岗位列表:https://www.zhipin.com/wapi/zpitem/web/competitive/jobDetail.json
+2026-04-21 14:06:54 - bossSpider - INFO - bossSpider.py:151 - [BossSpider]爬取岗位列表:https://www.zhipin.com/wapi/zpitem/web/competitive/jobDetail.json
+2026-04-21 14:06:54 - bossSpider - INFO - bossSpider.py:151 - [BossSpider]爬取岗位列表:https://www.zhipin.com/wapi/zpitem/web/competitive/jobDetail.json
+2026-04-21 14:06:54 - bossSpider - INFO - bossSpider.py:151 - [BossSpider]爬取岗位列表:https://www.zhipin.com/wapi/zpitem/web/competitive/jobDetail.json
+2026-04-21 14:06:54 - bossSpider - INFO - bossSpider.py:151 - [BossSpider]爬取岗位列表:https://www.zhipin.com/wapi/zpitem/web/competitive/jobDetail.json
+2026-04-21 14:06:54 - bossSpider - INFO - bossSpider.py:151 - [BossSpider]爬取岗位列表:https://www.zhipin.com/wapi/zpitem/web/competitive/jobDetail.json
+2026-04-21 14:06:54 - scrapy.core.engine - INFO - engine.py:422 - Closing spider (finished)
+2026-04-21 14:06:54 - bossSpider - INFO - pipelines.py:81 - [JobInfoDbPipeline]数据库连接已关闭
+2026-04-21 14:06:54 - scrapy.statscollectors - INFO - statscollectors.py:58 - Dumping Scrapy stats:
+{'downloader/request_bytes': 6010,
+ 'downloader/request_count': 3,
+ 'downloader/request_method_count/GET': 1,
+ 'downloader/request_method_count/POST': 2,
+ 'downloader/response_bytes': 34064,
+ 'downloader/response_count': 3,
+ 'downloader/response_status_count/200': 3,
+ 'elapsed_time_seconds': 18.112692,
+ 'finish_reason': 'finished',
+ 'finish_time': datetime.datetime(2026, 4, 21, 6, 6, 54, 210033, tzinfo=datetime.timezone.utc),
+ 'httpcompression/response_bytes': 121544,
+ 'httpcompression/response_count': 3,
+ 'item_scraped_count': 30,
+ 'log_count/INFO': 48,
+ 'log_count/WARNING': 1,
+ 'memusage/max': 110542848,
+ 'memusage/startup': 110542848,
+ 'request_depth_max': 1,
+ 'response_received_count': 3,
+ 'scheduler/dequeued': 3,
+ 'scheduler/dequeued/memory': 3,
+ 'scheduler/enqueued': 3,
+ 'scheduler/enqueued/memory': 3,
+ 'start_time': datetime.datetime(2026, 4, 21, 6, 6, 36, 97341, tzinfo=datetime.timezone.utc)}
+2026-04-21 14:06:54 - scrapy.core.engine - INFO - engine.py:463 - Spider closed (finished)

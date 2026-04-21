@@ -37,6 +37,7 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    "corsheaders",                  # 跨域支持
     # "django_celery_beat",           # 用于定时任务管理
     "crawler_task",                 # app
     "import_export",                # 导入导出
@@ -45,6 +46,7 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
+    "corsheaders.middleware.CorsMiddleware",  # 跨域中间件，放在 CommonMiddleware 之前
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
@@ -76,19 +78,21 @@ WSGI_APPLICATION = "CrawlerOperationProject.wsgi.application"
 # Database
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
 
+# 数据库配置
+# 说明：本机 MySQL 因认证问题暂不可用，改用 SQLite 作为临时方案
 DATABASES = {
-    # "default": {
-    #     "ENGINE": "django.db.backends.sqlite3",
-    #     "NAME": BASE_DIR / "db.sqlite3",
-    # }
     'default': {
-        'ENGINE': 'django.db.backends.mysql',  # 使用 MySQL
-        'NAME': 'crawler_operation',  # 替换为你的数据库名
-        'USER': '',  # 替换用户名
-        'PASSWORD': '',  # 替换为密码
-        'HOST': 'localhost',  # MySQL 服务器地址
-        'PORT': '3306',  # MySQL 默认端口
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
     }
+    # 'default': {
+    #     'ENGINE': 'django.db.backends.mysql',  # 使用 MySQL
+    #     'NAME': 'crawler_operation',  # 替换为你的数据库名
+    #     'USER': '',  # 替换用户名
+    #     'PASSWORD': '',  # 替换为密码
+    #     'HOST': 'localhost',  # MySQL 服务器地址
+    #     'PORT': '3306',  # MySQL 默认端口
+    # }
 }
 
 
@@ -135,3 +139,6 @@ CELERY_TIMEZONE = 'Asia/Shanghai'               # 设置服务器的时区
 CELERY_ENABLE_UTC = False                       # 是否使用UTC时间
 CELERY_RESULT_EXPIRES = 60*10                   # 任务结果过期时间
 # CELERY_BEAT_SCHEDULER = 'django_celery_beat.schedulers:DatabaseScheduler'     # admin界面使用定时任务
+
+# CORS 跨域配置（开发阶段允许所有来源）
+CORS_ALLOW_ALL_ORIGINS = True
