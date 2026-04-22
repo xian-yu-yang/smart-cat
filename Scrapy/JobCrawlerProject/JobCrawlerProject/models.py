@@ -20,6 +20,8 @@ class JobInfo(Base):
     company = Column(String(255), comment='公司名称')
     scale = Column(String(100), comment='公司规模')
     welfare = Column(Text, comment='公司福利')
+    security_id = Column(Text, comment='详情页securityId参数')
+    lid = Column(Text, comment='详情页lid参数')
 
     description = Column(Text, comment='职位描述')
     address_detail = Column(String(255), comment='详细地址')

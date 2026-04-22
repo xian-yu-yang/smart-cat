@@ -66,6 +66,9 @@ def send_boss_spider_task(city,count,query, db_task_id=None):
                     scale=processed_item.get('scale', ''),
                     welfare=processed_item.get('welfare', ''),
                     keyword=query,
+                    # 保存详情页参数，用于后续查询电话
+                    security_id=processed_item.get('security_id', ''),
+                    lid=processed_item.get('lid', ''),
                 )
             print(f"[Django] 收到采集结果: {len(items)} 条数据，已保存到数据库，task_db_id={db_task_id}")
         except Exception as e:

@@ -1,5 +1,6 @@
 import json
 import math
+import re
 from urllib.parse import urlencode
 from typing import Union
 
@@ -45,28 +46,32 @@ class BossSpider(scrapy.Spider):
                 self.city_codes = data.get("zpData").get("siteList")
         except Exception as e:
             self.logger.error(f"[BossSpider]解析城市编码失败，使用默认城市: {e}")
-        # 当城市参数为字符串时
-        if self.city and isinstance(self.city,str) and self.city_codes:
-            city_name = self.city
-            city_code = self._handle_city(self.city)
-            if not city_code:
-                self.logger.error(f"[BossSpider]城市编码错误: {city_name}")
-            else:
-                city_dict = {
-                    city_name:city_code
-                }
+
+        city_dict = {}
+
+        # 当城市参数为字符串时，支持顿号/逗号分隔的多城市
+        if self.city and isinstance(self.city, str) and self.city_codes:
+            # 用顿号、逗号（中英文）拆分城市
+            city_list = [c.strip() for c in re.split(r'[、，,]', self.city) if c.strip()]
+            for city_name in city_list:
+                city_code = self._handle_city(city_name)
+                if not city_code:
+                    self.logger.error(f"[BossSpider]城市编码错误: {city_name}")
+                else:
+                    city_dict[city_name] = city_code
         # 当城市参数为列表时
-        elif self.city and isinstance(self.city,list) and self.city_codes:
-            city_dict = {}
+        elif self.city and isinstance(self.city, list) and self.city_codes:
             for city_name in self.city:
                 city_code = self._handle_city(city_name)
                 if not city_code:
                     self.logger.error(f"[BossSpider]城市编码错误: {city_name}")
-                    break
                 else:
                     city_dict[city_name] = city_code
-        else:
-            city_dict = self.default_city_codes.get("zhipin",{})
+
+        # 如果没有匹配到任何城市，使用默认城市
+        if not city_dict:
+            city_dict = self.default_city_codes.get("zhipin", {})
+
         count = self.count          # 岗位数量
         self.logger.info(f"[BossSpider]城市参数:{city_dict}")
         for city,city_code in city_dict.items():
@@ -142,6 +147,8 @@ class BossSpider(scrapy.Spider):
                 job_item["company"] = job.get("brandName")
                 job_item["scale"] = job.get("brandScaleName")
                 job_item["welfare"] = job.get("welfareList")
+                job_item["security_id"] = job.get("securityId", "")
+                job_item["lid"] = job.get("lid", "")
                 params = {
                     "securityId": job.get("securityId"),
                     "lid": job.get("lid")

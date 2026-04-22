@@ -5,7 +5,7 @@ from django.http import JsonResponse
 from django.shortcuts import render, redirect
 from django.views.decorators.csrf import csrf_exempt
 
-from .models import BossSpiderResultsBeat, BossSpiderResults, BossSpiderTask
+from .models import BossSpiderResultsBeat, BossSpiderResults, BossSpiderTask, BossSpiderJobDetail
 from .tasks import send_boss_spider_task
 from accounts.decorators import login_required_api, admin_required_api
 
@@ -290,8 +290,8 @@ def boss_spider_results_api(request):
             page = 1
         if page_size < 1:
             page_size = 20
-        if page_size > 100:
-            page_size = 100  # 限制最大分页大小
+        if page_size > 10000:
+            page_size = 10000  # 限制最大分页大小
 
         # 构建查询条件
         queryset = BossSpiderResults.objects.all()
@@ -527,5 +527,202 @@ def admin_results_api(request):
         return JsonResponse({
             'success': False,
             'message': f'获取管理员数据失败: {str(e)}',
+            'data': None
+        }, status=500)
+
+
+@csrf_exempt
+@login_required_api
+def get_job_detail_api(request, result_id):
+    """
+    API 接口：获取岗位详情（包括电话等）
+    GET /spider/api/boss/detail/<result_id>/
+    如果详情还未采集，会触发采集任务
+    """
+    try:
+        if request.method != 'GET':
+            return JsonResponse({
+                'success': False,
+                'message': '仅支持 GET 请求',
+                'data': None
+            }, status=405)
+
+        # 获取或创建详情记录
+        try:
+            result = BossSpiderResults.objects.get(id=result_id)
+        except BossSpiderResults.DoesNotExist:
+            return JsonResponse({
+                'success': False,
+                'message': '岗位记录不存在',
+                'data': None
+            }, status=404)
+
+        # 获取或创建详情
+        detail, created = BossSpiderJobDetail.objects.get_or_create(result=result)
+
+        # 如果还未采集或采集失败，返回当前状态
+        if detail.fetch_status in ['pending', 'failed']:
+            # 返回待采集状态，让前端知道需要等待
+            return JsonResponse({
+                'success': True,
+                'message': '详情采集中，请稍后刷新',
+                'data': {
+                    'fetch_status': detail.fetch_status,
+                    'company_phone': detail.company_phone,
+                    'boss_phone': detail.boss_phone,
+                    'company_contact': detail.company_contact,
+                    'description': detail.description,
+                    'fetch_error': detail.fetch_error,
+                }
+            })
+
+        return JsonResponse({
+            'success': True,
+            'message': '获取详情成功',
+            'data': {
+                'fetch_status': detail.fetch_status,
+                'company_phone': detail.company_phone,
+                'boss_phone': detail.boss_phone,
+                'company_contact': detail.company_contact,
+                'description': detail.description,
+                'fetch_error': detail.fetch_error,
+            }
+        })
+
+    except Exception as e:
+        return JsonResponse({
+            'success': False,
+            'message': f'获取详情失败: {str(e)}',
+            'data': None
+        }, status=500)
+
+
+@csrf_exempt
+@admin_required_api
+def batch_fetch_pending_details(request):
+    """
+    API 接口：批量获取待采集的详情参数（管理员使用）
+    GET /spider/api/admin/pending-details?limit=100
+    返回待采集的 security_id 和 lid，用于外部爬虫服务采集
+    """
+    try:
+        if request.method != 'GET':
+            return JsonResponse({
+                'success': False,
+                'message': '仅支持 GET 请求',
+                'data': None
+            }, status=405)
+
+        limit = int(request.GET.get('limit', 100))
+
+        # 获取所有还没有详情的岗位
+        pending_results = BossSpiderResults.objects.filter(
+            security_id__isnull=False,
+            lid__isnull=False
+        ).exclude(
+            security_id='',
+            lid=''
+        ).exclude(
+            job_detail__fetch_status='success'
+        ).select_related('job_detail')[:limit]
+
+        pending_list = []
+        for result in pending_results:
+            detail, _ = BossSpiderJobDetail.objects.get_or_create(result=result)
+            pending_list.append({
+                'result_id': result.id,
+                'security_id': result.security_id,
+                'lid': result.lid,
+                'name': result.name,
+                'company': result.company,
+                'fetch_status': detail.fetch_status,
+            })
+
+        return JsonResponse({
+            'success': True,
+            'message': f'获取到 {len(pending_list)} 条待采集记录',
+            'data': pending_list
+        })
+
+    except Exception as e:
+        return JsonResponse({
+            'success': False,
+            'message': f'获取待采集记录失败: {str(e)}',
+            'data': None
+        }, status=500)
+
+
+@csrf_exempt
+@admin_required_api
+def update_job_detail_api(request):
+    """
+    API 接口：更新岗位详情（外部爬虫服务调用）
+    POST /spider/api/admin/update-detail
+    接收采集到的电话等信息，更新到数据库
+    """
+    try:
+        if request.method != 'POST':
+            return JsonResponse({
+                'success': False,
+                'message': '仅支持 POST 请求',
+                'data': None
+            }, status=405)
+
+        data = json.loads(request.body)
+        result_id = data.get('result_id')
+        company_phone = data.get('company_phone')
+        boss_phone = data.get('boss_phone')
+        company_contact = data.get('company_contact')
+        description = data.get('description')
+        success = data.get('success', True)
+        error = data.get('error', '')
+
+        if not result_id:
+            return JsonResponse({
+                'success': False,
+                'message': 'result_id 不能为空',
+                'data': None
+            }, status=400)
+
+        try:
+            result = BossSpiderResults.objects.get(id=result_id)
+        except BossSpiderResults.DoesNotExist:
+            return JsonResponse({
+                'success': False,
+                'message': '岗位记录不存在',
+                'data': None
+            }, status=404)
+
+        detail, _ = BossSpiderJobDetail.objects.get_or_create(result=result)
+        detail.fetch_status = 'success' if success else 'failed'
+        detail.fetch_error = error if not success else ''
+
+        if company_phone:
+            detail.company_phone = company_phone
+        if boss_phone:
+            detail.boss_phone = boss_phone
+        if company_contact:
+            detail.company_contact = company_contact
+        if description:
+            detail.description = description
+
+        detail.save()
+
+        return JsonResponse({
+            'success': True,
+            'message': '更新详情成功',
+            'data': {'result_id': result_id}
+        })
+
+    except json.JSONDecodeError:
+        return JsonResponse({
+            'success': False,
+            'message': 'Invalid JSON format',
+            'data': None
+        }, status=400)
+    except Exception as e:
+        return JsonResponse({
+            'success': False,
+            'message': f'更新详情失败: {str(e)}',
             'data': None
         }, status=500)

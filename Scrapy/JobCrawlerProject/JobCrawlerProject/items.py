@@ -26,6 +26,8 @@ class JobItem(scrapy.Item):
     company = scrapy.Field()
     scale = scrapy.Field()
     welfare = scrapy.Field()
+    security_id = scrapy.Field()
+    lid = scrapy.Field()
     description = scrapy.Field()
     address_detail = scrapy.Field()
 

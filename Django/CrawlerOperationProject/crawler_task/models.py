@@ -70,12 +70,47 @@ class BossSpiderItems(models.Model):
 class BossSpiderResults(BossSpiderItems):
     # 新增 task_id 字段
     task_id = models.CharField(max_length=255, blank=True, help_text="Celery task ID associated with this entry.")
+    # 详情页参数，用于查询电话
+    security_id = models.TextField(blank=True, null=True, help_text='详情页securityId参数')
+    lid = models.TextField(blank=True, null=True, help_text='详情页lid参数')
 
     class Meta:
         db_table = 'boss_spider_results' # 指定子类模型的数据库表名
 
     def __str__(self):
         return f"Job Task Result: {self.name} - {self.link} (Task: {self.task_id})"
+
+
+class BossSpiderJobDetail(models.Model):
+    """存储岗位详情信息，包括电话等"""
+    result = models.OneToOneField(
+        BossSpiderResults,
+        on_delete=models.CASCADE,
+        related_name='job_detail',
+        help_text='关联的采集结果'
+    )
+    # 公司信息
+    company_phone = models.CharField(max_length=50, blank=True, null=True, help_text='公司电话')
+    company_contact = models.CharField(max_length=100, blank=True, null=True, help_text='公司联系人')
+    # 招聘人信息
+    boss_phone = models.CharField(max_length=50, blank=True, null=True, help_text='招聘人电话')
+    # 职位描述
+    description = models.TextField(blank=True, null=True, help_text='职位描述')
+    # 采集状态
+    fetch_status = models.CharField(
+        max_length=20,
+        default='pending',
+        help_text='采集状态: pending/fetching/success/failed'
+    )
+    fetch_error = models.TextField(blank=True, null=True, help_text='采集失败原因')
+    created_at = models.DateTimeField(auto_now_add=True, help_text='创建时间')
+    updated_at = models.DateTimeField(auto_now=True, help_text='更新时间')
+
+    class Meta:
+        db_table = 'boss_spider_job_detail'
+
+    def __str__(self):
+        return f"Job Detail: {self.result.name} - Status: {self.fetch_status}"
 
 class BossSpiderResultsBeat(BossSpiderItems):
     class Meta:
