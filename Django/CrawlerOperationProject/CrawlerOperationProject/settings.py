@@ -39,7 +39,8 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "corsheaders",                  # 跨域支持
     # "django_celery_beat",           # 用于定时任务管理
-    "crawler_task",                 # app
+    "accounts",                     # 用户认证 App
+    "crawler_task",                 # 爬虫任务 App
     "import_export",                # 导入导出
 ]
 
@@ -141,3 +142,19 @@ CELERY_RESULT_EXPIRES = 60*10                   # 任务结果过期时间
 
 # CORS 跨域配置（开发阶段允许所有来源）
 CORS_ALLOW_ALL_ORIGINS = True
+
+# 自定义用户模型
+AUTH_USER_MODEL = 'accounts.User'
+
+# QQ 邮箱 SMTP 配置
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'smtp.qq.com'
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+EMAIL_HOST_USER = '1285224653@qq.com'
+EMAIL_HOST_PASSWORD = 'etsmmhdmnpbfhcad'
+DEFAULT_FROM_EMAIL = 'SmartDoc <1285224653@qq.com>'
+
+# JWT 配置
+JWT_SECRET_KEY = 'smartdoc-secret-key-2026'
+JWT_EXPIRATION_HOURS = 72  # Token 有效期 72 小时

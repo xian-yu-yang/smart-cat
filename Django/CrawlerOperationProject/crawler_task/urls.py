@@ -9,4 +9,6 @@ urlpatterns = [
     path('api/boss/tasks', views.boss_spider_task_list_api, name='boss_spider_task_list_api'),
     path('api/boss/results', views.boss_spider_results_api, name='boss_spider_results_api'),
     path('api/boss/statistics', views.boss_spider_statistics_api, name='boss_spider_statistics_api'),
+    # 管理员 API
+    path('api/admin/results', views.admin_results_api, name='admin_results'),
 ]

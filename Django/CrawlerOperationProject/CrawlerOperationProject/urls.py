@@ -18,7 +18,7 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 from django.shortcuts import redirect
-from crawler_task.views import items_root_redirect
+from crawler_task.views import items_root_redirect, admin_results_api
 
 urlpatterns = [
     path("admin/", admin.site.urls),
@@ -26,4 +26,6 @@ urlpatterns = [
     path('spider/', items_root_redirect, name='items_redirect'),
     path('spider/boss/', items_root_redirect, name='items_redirect'),
     path('spider/', include('crawler_task.urls')),
+    path('api/auth/', include('accounts.urls')),
+    path('api/admin/results', admin_results_api, name='admin_results'),
 ]

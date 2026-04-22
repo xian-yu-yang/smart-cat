@@ -1,5 +1,5 @@
 from django.db import models
-from django.utils import timezone
+from django.conf import settings
 
 class BossSpiderTask(models.Model):
     STATUS_CHOICES = [
@@ -23,6 +23,14 @@ class BossSpiderTask(models.Model):
 
     # Celery Task ID (用于关联 Celery 任务)
     task_id = models.CharField(max_length=255, blank=True, help_text="Celery task ID associated with this entry.")
+
+    # 关联创建用户
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True, blank=True,
+        verbose_name='创建用户'
+    )
 
     def __str__(self):
         return f"Task {self.id} - {self.domain} - {self.city} - {self.count} - {self.query}"
